@@ -24,9 +24,9 @@ This responsive, bilingual website introduces the mentorship program, its servic
 
 ## Program at a Glance
 
-- **155+** mentees
+- **160+** mentees
 - **14+** countries reached
-- **22K** Udemy students
+- **21,707+** Udemy students worldwide and [750 Udemy reviews](https://www.udemy.com/user/mohamed-tamer-15/#ratings)
 - **8+** years of software engineering experience
 
 ## Built With

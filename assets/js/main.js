@@ -527,6 +527,7 @@
     const candidates = [...document.querySelectorAll('.stat .num, .abox-num')]
       .filter((element) => !element.querySelector('.rating-star'));
     const counters = [];
+    const formatCount = new Intl.NumberFormat('en-US').format;
 
     candidates.forEach((element) => {
       const finalText = element.textContent.trim().replace(/\s+/g, '');
@@ -539,7 +540,7 @@
       const suffix = match[2];
       const accessibleText = document.createElement('span');
       const visual = document.createElement('b');
-      const numberText = document.createTextNode(reducedMotionQuery.matches ? String(finalValue) : '0');
+      const numberText = document.createTextNode('0');
       accessibleText.className = 'sr-only';
       accessibleText.textContent = finalText;
       visual.className = 'count-visual';
@@ -559,7 +560,7 @@
 
     const finish = (counter) => {
       counter.started = true;
-      counter.numberText.nodeValue = String(counter.finalValue);
+      counter.numberText.nodeValue = formatCount(counter.finalValue);
     };
 
     const animate = (counter, duration = 900) => {
@@ -578,7 +579,7 @@
 
         const progress = Math.min((now - startedAt) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        counter.numberText.nodeValue = String(Math.round(counter.finalValue * eased));
+        counter.numberText.nodeValue = formatCount(Math.round(counter.finalValue * eased));
         if (progress < 1) window.requestAnimationFrame(tick);
       };
 
