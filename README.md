@@ -29,64 +29,65 @@ This responsive, bilingual website introduces the mentorship program, its servic
 - **21,707+** Udemy students worldwide and [750 Udemy reviews](https://www.udemy.com/user/mohamed-tamer-15/#ratings)
 - **8+** years of software engineering experience
 
-## Built With
+## Preview
 
-- Semantic HTML5
-- CSS3 with custom properties, responsive breakpoints, and animations
-- Vanilla JavaScript for language switching, navigation, scroll effects, and sliders
-- [Font Awesome 6](https://fontawesome.com/) for icons
-- [Google Fonts](https://fonts.google.com/) using Cairo and Playfair Display
+The checked-in HTML, CSS and JavaScript run directly on GitHub Pages. There is no deployment build or runtime package installation. From the repository root, run the following command and open [the local homepage](http://127.0.0.1:8000/).
 
-No build step or package installation is required.
-
-## Project Structure
-
-```text
-.
-├── assets/
-│   ├── css/
-│   │   └── style.css   # All project-authored styles
-│   ├── images/         # Branding, mentor photos, reviews, flags, and payment logos
-│   └── js/
-│       └── main.js     # All project-authored site behavior
-├── faq.html            # Bilingual Online Mentorship FAQ page
-├── index.html          # Main bilingual page
-├── LICENSE             # Apache License 2.0
-└── README.md
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-## Run Locally
+## Where to make changes
 
-1. Clone the repository:
+| File | Responsibility |
+| --- | --- |
+| `index.html` | Homepage, plan features, booking links, static gallery blocks and image viewer |
+| `faq.html` and `terms.html` | Native FAQ disclosures, Terms contents and numbered sections |
+| `assets/css/style.css` | Palette, typography, layouts, navigation, promotion, homepage components and viewer |
+| `assets/css/faq.css`, `terms.css`, `responsive.css` | Page-specific rules followed by shared responsive controls, reading styles and motion preferences |
+| `assets/css/fonts.css` and `assets/fonts/` | Local Cairo and Playfair Display variable fonts and Font Awesome Free 6.5.1 icon subsets with licenses |
+| `assets/js/bootstrap.js` | First-paint language direction and immutable campaign configuration |
+| `assets/js/main.js` | Site initialization, localization, booking messages, campaign state, navigation, FAQ, counters and motion |
+| `assets/js/galleries.js` | Carousel navigation, visible ranges, enlarged view, zoom and Elsewedy autoplay |
+| `assets/images/` | Originals, optimized previews, payment assets and paired gallery directories |
+| `robots.txt` and `sitemap.xml` | Public crawl rules and canonical page list |
 
-   ```bash
-   git clone https://github.com/mtacademy-mentor/mtacademy-mentor.github.io.git
-   cd mtacademy-mentor.github.io
-   ```
+### Content, language and campaigns
 
-2. Start a local static server:
+Keep both `.lang-ar` and `.lang-en` spans. Use `data-label-ar/en` for accessible labels, `data-alt-ar/en` for image descriptions, and `data-ar/en` for titles and metadata. The Arabic version is the static default. The language switch writes only the preferred language to local storage. Keep each plan name in its own `.plan-name` heading so the inquiry message matches the card.
 
-   ```bash
-   python3 -m http.server 8000
-   ```
+For a new campaign, update the dates with an explicit Cairo time offset, discount, ID, session key, recipient and translations in `bootstrap.js`. The start is inclusive and the end is exclusive. Keep all three static banners and popups, the plans callout and accessible descriptions in sync. Test before, during and after the window with a browser test clock. Check dismissal in the same tab, fresh sessions and blocked storage. Check WhatsApp links without sending messages.
 
-3. Open [http://localhost:8000](http://localhost:8000) in your browser.
+### Insert a gallery image
 
-You can also open `index.html` directly, but a local server more closely matches the deployed environment. An internet connection is needed to load externally hosted fonts, icons, and the Udemy logo.
+Use Node.js 22.12+ for the maintenance command. Reading existing files requires only Node. Preview and insertion use Sharp, which can live outside the repository. The example below uses a POSIX shell and the two one-based positions for the December addition. For another image change the path, positions and descriptions. Pass `-` for a gallery to skip it.
 
-## Making Changes
+```sh
+npm install --prefix "$HOME/.local/share/mentor-tools" sharp@0.35.5
+export NODE_PATH="$HOME/.local/share/mentor-tools/node_modules"
+node tools/gallery.cjs check
+node tools/gallery.cjs preview assets/images/Achievements/55.png 3 13 \
+  'متدربة بتشارك خبر قبولها في وظيفة جديدة' 'A mentee shares news of a job offer'
+```
 
-- Update homepage content and links in `index.html`.
-- Update FAQ content in `faq.html`.
-- Adjust colors, spacing, typography, and responsive behavior in `assets/css/style.css`.
-- Update language, navigation, FAQ controls, reveal, or slider behavior in `assets/js/main.js`.
-- Add or replace images under `assets/images/` and keep their paths in `index.html` in sync.
+After reviewing the proposed positions, run the same command with `insert` in place of `preview`. The utility fits artwork to a dark 4∶5 canvas, generates 640 × 800 and 960 × 1200 WebP files, preserves previous file bytes and rewrites only the marked HTML blocks. Each URL carries a content revision. Reinserting a known source at the same position is a no-op. Inspect the dark padding and text readability for each design. Keep raw screenshots out of the published tree and confirm permission to share them.
 
-After making changes, check both languages and test the page at desktop and mobile widths.
+The command prints a temporary backup directory. Before further edits, copy its `old/` files back to their original relative paths to roll back. Compare `new/` with `old/` and remove only new trailing WebP files created by that run. Never remove an unrelated untracked file. Run both checks again.
 
-## Deployment
+### Verification
 
-The project is a static site designed for GitHub Pages. Changes published from the repository's configured Pages branch are available at [mtacademy-mentor.github.io](https://mtacademy-mentor.github.io/).
+```sh
+node tools/gallery.cjs check
+python3 tools/check_site.py
+git diff --check
+git status --short --untracked-files=all
+```
+
+Check Arabic and English from 320px to desktop, both keyboard and touch, including the last carousel page, image zoom, FAQ open state, Terms links and reduced motion. Verify all image pairs and the mobile menu before publication. Keep full-size ranking reports as the links behind their previews. Marketing figures represent program totals independent of the number of displayed examples.
+
+### Hosting
+
+The site loads local assets and applies a same-origin resource policy and referrer policy on all three pages. Check browser console output when adding assets. Verify **Enforce HTTPS** in the GitHub Pages settings and inspect actual response headers after deployment. Framing restrictions via CSP `frame-ancestors`, HSTS and other HTTP-only protections require a host that sends them. The static HTML cannot establish these headers.
 
 ## License
 

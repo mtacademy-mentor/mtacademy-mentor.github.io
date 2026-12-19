@@ -3,73 +3,43 @@
 
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Online Mentorship Program Powerd By MT Software Solutions &amp; Academy</title>
-  <script>
-    (() => {
-      try {
-        const language = localStorage.getItem('preferredLanguage');
-        if (language === 'en' || language === 'ar') {
-          document.documentElement.lang = language;
-          document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-        }
-      } catch (_) { /* The default Arabic interface remains available. */ }
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('motion-enabled');
-      }
-    })();
-  </script>
-  <link rel="icon" type="image/x-icon" href="assets/images/MT-Academy.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&amp;family=Playfair+Display:ital,wght@0,700;0,900;1,700&amp;display=swap"
-    rel="stylesheet">
+  <title data-ar="منتورينج هندسة البرمجيات مع محمد تامر | MT Academy" data-en="Software Engineering Mentorship with Mohamed Tamer | MT Academy">منتورينج هندسة البرمجيات مع محمد تامر | MT Academy</title>
+  <meta name="description" content="جلسات فردية مع محمد تامر في البرمجة والتطوير المهني والتحضير للمقابلات. قارن الخطط وشوف تجارب المتدربين." data-ar="جلسات فردية مع محمد تامر في البرمجة والتطوير المهني والتحضير للمقابلات. قارن الخطط وشوف تجارب المتدربين." data-en="Explore one-to-one software engineering mentorship, career coaching and interview preparation with Mohamed Tamer. Compare plans and see mentee outcomes.">
+  <link rel="canonical" href="https://mtacademy-mentor.github.io/">
+  <meta property="og:url" content="https://mtacademy-mentor.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="منتورينج هندسة البرمجيات مع محمد تامر" data-ar="منتورينج هندسة البرمجيات مع محمد تامر" data-en="Software Engineering Mentorship with Mohamed Tamer">
+  <meta property="og:description" content="جلسات فردية في البرمجة والتطوير المهني والتحضير للمقابلات." data-ar="جلسات فردية في البرمجة والتطوير المهني والتحضير للمقابلات." data-en="One-to-one support for programming, career development and interview preparation.">
+  <meta property="og:image" content="https://mtacademy-mentor.github.io/assets/images/MT-Academy.png">
+  <meta name="twitter:card" content="summary">
+  <script src="assets/js/bootstrap.js"></script>
+  <link rel="icon" type="image/webp" href="assets/images/preview/MT-Academy.webp">
+  <link rel="preload" href="assets/fonts/cairo-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cairo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
 
 <body>
 
+  <a class="skip-link" href="#main-content">
+    <span class="lang-ar">تخطَّ إلى المحتوى الرئيسي</span>
+    <span class="lang-en">Skip to main content</span>
+  </a>
   <aside class="promo-banner" id="promotion-banner" role="region"
     aria-label="عرض ديسمبر: خصم 35% على برنامج الـ Online Mentorship"
     data-label-ar="عرض ديسمبر: خصم 35% على برنامج الـ Online Mentorship"
     data-label-en="December offer: 35% off the Online Mentorship Program" hidden>
     <div class="promo-banner-inner">
-      <div class="promo-offer">
-        <div class="promo-deal-badge" aria-hidden="true">
-          <strong data-promo-discount-value>35%</strong>
-          <span class="lang-ar">خصم</span>
-          <span class="lang-en">OFF</span>
-        </div>
-        <div class="promo-offer-content">
-          <span class="promo-campaign-label">
-            <i class="fa-solid fa-bolt" aria-hidden="true"></i>
-            <span class="lang-ar">عرض ديسمبر لفترة محدودة</span>
-            <span class="lang-en">DECEMBER LIMITED-TIME OFFER</span>
-          </span>
-          <span class="promo-journey-label">
-            <span class="lang-ar">عرض الـ Online Mentorship</span>
-            <span class="lang-en">Online Mentorship Offer</span>
-          </span>
-          <div class="promo-copy">
-            <h2>
-              <span class="lang-ar">خصم <bdi class="promo-discount" dir="ltr">35%</bdi> على برنامج الـ Online Mentorship</span>
-              <span class="lang-en">Get <bdi class="promo-discount" dir="ltr">35%</bdi> off the Online Mentorship Program</span>
-            </h2>
-            <p>
-              <span class="lang-ar">ابدأ بخطة واضحة وجلسات فردية 1:1 قبل انتهاء ديسمبر.</span>
-              <span class="lang-en">Start with a clear plan and private 1:1 sessions before December ends.</span>
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="promo-countdown-wrap">
-        <p class="promo-countdown-intro">
-          <span class="lang-ar">العرض ينتهي خلال</span>
-          <span class="lang-en">Offer ends in</span>
-        </p>
-        <div class="promo-countdown" dir="ltr" aria-hidden="true">
+      <strong class="offer-text">
+        <span class="lang-ar">خصم <bdi>35%</bdi> لحد 31 ديسمبر</span>
+        <span class="lang-en">35% off through Dec 31</span>
+      </strong>
+      <div class="promo-countdown" dir="ltr" aria-hidden="true">
           <span class="promo-time-unit"><bdi data-promo-days>00</bdi><small><span class="lang-ar">يوم</span><span class="lang-en">Days</span></small></span>
           <span class="promo-time-separator" aria-hidden="true">:</span>
           <span class="promo-time-unit"><bdi data-promo-hours>00</bdi><small><span class="lang-ar">ساعة</span><span class="lang-en">Hours</span></small></span>
@@ -77,7 +47,6 @@
           <span class="promo-time-unit"><bdi data-promo-minutes>00</bdi><small><span class="lang-ar">دقيقة</span><span class="lang-en">Minutes</span></small></span>
           <span class="promo-time-separator" aria-hidden="true">:</span>
           <span class="promo-time-unit"><bdi data-promo-seconds>00</bdi><small><span class="lang-ar">ثانية</span><span class="lang-en">Seconds</span></small></span>
-        </div>
       </div>
 
       <p class="sr-only">
@@ -85,11 +54,11 @@
         <span class="lang-en">A 35% discount on the Online Mentorship Program is available through the end of December 31, 2026, Cairo time.</span>
       </p>
       <a class="promo-cta" data-promo-cta href="https://wa.me/201032105166" target="_blank"
-        rel="noopener noreferrer" aria-label="احجز بخصم 35% عبر واتساب"
-        data-label-ar="احجز بخصم 35% عبر واتساب" data-label-en="Claim the 35% discount on WhatsApp">
+        rel="noopener noreferrer" aria-label="احجز الآن بخصم 35% عبر واتساب"
+        data-label-ar="احجز الآن بخصم 35% عبر واتساب" data-label-en="Claim offer on WhatsApp, 35% off">
         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-        <span class="lang-ar">احجز بخصم 35%</span>
-        <span class="lang-en">Claim 35% Off</span>
+        <span class="lang-ar">احجز الآن</span>
+        <span class="lang-en">Claim offer</span>
       </a>
     </div>
   </aside>
@@ -97,7 +66,8 @@
   <!-- NAV -->
   <nav id="navbar" aria-label="التنقل الرئيسي" data-label-ar="التنقل الرئيسي" data-label-en="Primary navigation">
     <a href="#home" class="nav-logo">
-      <div class="nav-logo-text">
+      <img src="assets/images/preview/MT-Academy.webp" alt="" class="brand-mark" width="48" height="48">
+      <div class="nav-logo-text" dir="ltr">
         <span class="lang-ar">
           <span class="main-title"><span class="brand-gold">Online</span> <span class="brand-ink">Mentorship
               Program</span></span>
@@ -131,45 +101,35 @@
       <span class="lang-ar">English</span>
       <span class="lang-en">العربية</span>
     </button>
-    <!-- <a href="https://wa.me/201032105166" target="_blank" rel="noopener noreferrer" class="btn-nav">
-      <span class="lang-ar">تواصل معايا</span>
-      <span class="lang-en">Get in Touch</span>
-    </a> -->
   </nav>
 
   <main id="main-content" tabindex="-1">
   <!-- HERO -->
   <section class="hero" id="home" aria-labelledby="hero-heading">
-    <div class="hero-grid"></div>
     <div class="hero-left">
-      <div class="hero-eyebrow">Online Mentorship Program</div>
+      <div class="hero-eyebrow"><span class="lang-ar">جلسات فردية أونلاين</span><span class="lang-en">Online mentorship</span> <bdi dir="ltr">1:1</bdi></div>
       <h1 id="hero-heading">
-        <span class="hero-title-line hero-title-line-1">
-          <span class="lang-ar">ابدأ رحلتك في عالم</span>
-          <span class="lang-en">Start Your Journey in</span>
-        </span>
-        <span class="hero-title-line hero-title-line-2 gold">Software Engineering</span>
-        <span class="hero-title-line hero-title-line-3 line2">
-          <span class="lang-ar">مع مينتور خبير</span>
-          <span class="lang-en">with an Expert Mentor</span>
-        </span>
+        <span class="lang-ar">طوّر مهاراتك في <strong>هندسة البرمجيات</strong></span>
+        <span class="lang-en">Grow as a <strong>software engineer</strong></span>
       </h1>
       <p class="hero-desc">
-        <span class="lang-ar">جلسات فردية 1:1 في البرمجة، التطوير المهني، والـ Career Coaching. برنامج وصل لأكتر من
-          <strong>160 متدرب</strong> في <strong>14+ دولة</strong> حول العالم.</span>
-        <span class="lang-en">1:1 private sessions in programming, career development, and career coaching. A program
-          that has reached more than <strong>160 mentees</strong> in <strong>14+ countries</strong> worldwide.</span>
+        <span class="lang-ar">مع محمد تامر، هتحدد خطوتك الجاية في البرمجة، تشتغل على مشاريعك وتستعد لمقابلات الشغل بخطة تناسب مستواك.</span>
+        <span class="lang-en">Work one-on-one with Mohamed Tamer to plan your next career move, build your projects and prepare for technical interviews.</span>
       </p>
       <div class="hero-btns">
-        <button class="btn-primary" type="button" data-scroll-target="plans">
-          <span class="lang-ar">اختار خطتك الآن</span>
-          <span class="lang-en">Choose Your Plan Now</span>
-        </button>
-        <button class="btn-outline" type="button" data-scroll-target="about">
-          <span class="lang-ar">تعرف علي أكتر</span>
-          <span class="lang-en">Learn More</span>
-        </button>
+        <a class="btn-primary" href="#plans">
+          <span class="lang-ar">قارن الخطط</span><span class="lang-en">Compare plans</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a class="btn-outline" href="#about">
+          <span class="lang-ar">عن المينتور</span><span class="lang-en">Meet your mentor</span>
+        </a>
       </div>
+      <div class="outcomes">
+        <a href="#reviews"><span class="lang-ar">آراء المتدربين</span><span class="lang-en">Mentee reviews</span></a>
+        <a href="#achievements"><span class="lang-ar">قصص النجاح</span><span class="lang-en">Success stories</span></a>
+      </div>
+    </div>
       <div class="hero-stats">
         <div class="stat">
           <div class="num" dir="ltr">160<span>+</span></div>
@@ -179,14 +139,14 @@
           </div>
         </div>
         <div class="stat">
-          <div class="num">14<span>+</span></div>
+          <div class="num" dir="ltr">14<span>+</span></div>
           <div class="lbl">
             <span class="lang-ar">دولة</span>
             <span class="lang-en">Countries</span>
           </div>
         </div>
         <div class="stat">
-          <div class="num">8<span>+</span></div>
+          <div class="num" dir="ltr">8<span>+</span></div>
           <div class="lbl">
             <span class="lang-ar">سنوات خبرة</span>
             <span class="lang-en">Years of Exp.</span>
@@ -200,45 +160,45 @@
           </div>
         </div>
       </div>
-    </div>
     <div class="hero-right">
-      <div class="photo-countries">
-        <span class="badge-label">
-          <span class="lang-ar">برنامج وصل لـ 14+ دولة</span>
-          <span class="lang-en">Reached 14+ Countries</span>
-        </span>
-        <div class="flags" aria-hidden="true"><img src="assets/images/countries/egypt.png" alt="" width="512" height="512" class="flag-badge-img"><img
-            src="assets/images/countries/saudi-arabia.png" alt="" width="512" height="512" class="flag-badge-img"><img
-            src="assets/images/countries/jordan.png" alt="" width="512" height="512" class="flag-badge-img">
-          <img src="assets/images/countries/kuwait.png" alt="" width="512" height="512" class="flag-badge-img">
-          <img src="assets/images/countries/algeria.png" alt="" width="512" height="512" class="flag-badge-img">
-          <img src="assets/images/countries/lebanon.png" alt="" width="512" height="512" class="flag-badge-img">
-          <img src="assets/images/countries/Syria.png" alt="" width="512" height="512" class="flag-badge-img">
-          <img src="assets/images/countries/canada.png" alt="" width="512" height="512" class="flag-badge-img">
-          <img src="assets/images/countries/yemen.png" alt="" width="512" height="512" class="flag-badge-img">
-          <img src="assets/images/countries/morocco.png" alt="" width="512" height="512" class="flag-badge-img">
-          <img src="assets/images/countries/united-states.png" alt="" width="512" height="512" class="flag-badge-img">
-          <img src="assets/images/countries/palestine.png" alt="" width="512" height="512" class="flag-badge-img">
-          <img src="assets/images/countries/sweden.png" alt="" width="512" height="512" class="flag-badge-img">
-          <img src="assets/images/countries/mauritania.png" alt="" width="512" height="512" class="flag-badge-img">
-        </div>
-      </div>
       <div class="photo-frame">
-        <img src="assets/images/Mentor.webp" alt="م/ محمد تامر - مهندس برمجيات ومينتور"
+        <img src="assets/images/Mentor.webp"
+          srcset="assets/images/preview/Mentor.webp 540w, assets/images/Mentor.webp 948w"
+          sizes="(max-width: 900px) min(74vw, 320px), min(32vw, 400px)" alt="م/ محمد تامر - مهندس برمجيات ومينتور"
           data-alt-ar="م/ محمد تامر - مهندس برمجيات ومينتور"
           data-alt-en="Mohamed Tamer - Software Engineer and Mentor" width="948" height="1659"
           fetchpriority="high" decoding="sync">
         <div class="photo-badge">
-          <strong>8+</strong>
-          <span class="lang-ar">سنوات خبرة</span>
-          <span class="lang-en">Years of Exp.</span>
+          <strong><span class="lang-ar">م. محمد تامر</span><span class="lang-en">Mohamed Tamer</span></strong>
+          <span lang="en" dir="ltr">Software Engineer &amp; Mentor</span>
         </div>
       </div>
-      <!-- Company Logos -->
-      <div class="company-logos">
-        <img src="assets/images/MT-Software-Solutions.png" alt="MT Software Solutions" width="1000" height="1000" class="company-logo">
-        <img src="assets/images/MT-Academy.png" alt="MT Academy" width="1000" height="1000" class="company-logo">
-      </div>
+      <a class="hero-reach" href="#countries">
+        <span class="hero-reach__label">
+          <bdi dir="ltr">14+</bdi>
+          <span class="lang-ar">دولة</span><span class="lang-en">countries</span>
+        </span>
+        <span class="sr-only">
+          <span class="lang-ar">عرض قائمة الدول</span><span class="lang-en">View the country list</span>
+        </span>
+        <span class="hero-reach__flags" aria-hidden="true">
+          <img src="assets/images/countries/preview/egypt.webp" width="160" height="160" alt="" decoding="async" fetchpriority="low">
+          <img src="assets/images/countries/preview/saudi-arabia.webp" width="160" height="160" alt="" decoding="async" fetchpriority="low">
+          <img src="assets/images/countries/preview/Syria.webp" width="160" height="160" alt="" decoding="async" fetchpriority="low">
+          <img src="assets/images/countries/preview/jordan.webp" width="160" height="160" alt="" decoding="async" fetchpriority="low">
+          <img src="assets/images/countries/preview/yemen.webp" width="160" height="160" alt="" decoding="async" fetchpriority="low">
+          <img src="assets/images/countries/preview/canada.webp" width="160" height="160" alt="" decoding="async" fetchpriority="low">
+          <img src="assets/images/countries/preview/algeria.webp" width="160" height="160" alt="" decoding="async" fetchpriority="low">
+          <img src="assets/images/countries/preview/kuwait.webp" width="160" height="160" alt="" decoding="async" fetchpriority="low">
+          <img src="assets/images/countries/preview/lebanon.webp" width="160" height="160" alt="" decoding="async" fetchpriority="low">
+          <img src="assets/images/countries/preview/morocco.webp" width="160" height="160" alt="" decoding="async" fetchpriority="low">
+          <img src="assets/images/countries/preview/united-states.webp" width="160" height="160" alt="" decoding="async" fetchpriority="low">
+          <img src="assets/images/countries/preview/palestine.webp" width="160" height="160" alt="" decoding="async" fetchpriority="low">
+          <img src="assets/images/countries/preview/sweden.webp" width="160" height="160" alt="" decoding="async" fetchpriority="low">
+          <img src="assets/images/countries/preview/mauritania.webp" width="160" height="160" alt="" decoding="async" fetchpriority="low">
+        </span>
+        <span class="hero-reach__cue" aria-hidden="true">↓</span>
+      </a>
     </div>
   </section>
 
@@ -252,27 +212,31 @@
           <span class="lang-ar">عن المينتور</span>
           <span class="lang-en">About Mentor</span>
         </div>
-        <div class="s-title">
-          <span class="lang-ar">Online Mentorship <span>Program</span></span>
-          <span class="lang-en">Online Mentorship <span>Program</span></span>
-        </div>
+        <h2 class="s-title">
+          <span class="lang-ar">م. محمد تامر</span>
+          <span class="lang-en">Mohamed Tamer</span>
+        </h2>
         <p class="s-sub about-summary">
           <span class="lang-ar">
             ساعد أكتر من <strong>160 متدرب</strong> يحققوا تقدم حقيقي في مسيرتهم في <strong>14+ دولة</strong>.
             <br>
-            <span class="about-role-line">Software Engineer | Ex- Elsewedy Electric | Founder &amp; CEO |
-              Udemy Instructor | Mentor |
+            <span class="about-role-line" dir="ltr" lang="en">Software Engineer | Ex- Elsewedy Electric | Founder &amp; CEO |
+              Udemy Instructor | Software Engineering Consultant &amp; Mentor |
               Computer Science Postgraduate Diploma | ITIL® v4 | Technical Articles Writer</span>
           </span>
           <span class="lang-en">
             Helped more than <strong>160 mentees</strong> achieve real progress in their careers across <strong>14+
               countries</strong>.
             <br>
-            <span class="about-role-line">Software Engineer | Ex- Elsewedy Electric | Founder &amp; CEO |
-              Udemy Instructor | Mentor |
+            <span class="about-role-line" dir="ltr" lang="en">Software Engineer | Ex- Elsewedy Electric | Founder &amp; CEO |
+              Udemy Instructor | Software Engineering Consultant &amp; Mentor |
               Computer Science Postgraduate Diploma | ITIL® v4 | Technical Articles Writer</span>
           </span>
         </p>
+        <div class="company-logos">
+          <img src="assets/images/preview/MT-Software-Solutions.webp" alt="MT Software Solutions" width="192" height="192" loading="lazy" class="company-logo">
+          <img src="assets/images/preview/MT-Academy.webp" alt="MT Academy" width="192" height="192" loading="lazy" class="company-logo">
+        </div>
         <div class="about-credentials">
           <div class="cred-item">
             <div class="cred-text">
@@ -384,14 +348,14 @@
           </div>
         </div>
         <div class="abox">
-          <div class="abox-num" dir="ltr">35,000<span>+</span></div>
+          <div class="abox-num" dir="ltr">37,000<span>+</span></div>
           <div class="abox-label">
             <span class="lang-ar">متابع LinkedIn</span>
             <span class="lang-en">LinkedIn Followers</span>
           </div>
         </div>
         <div class="abox">
-          <div class="abox-num" dir="ltr">43,000<span>+</span></div>
+          <div class="abox-num" dir="ltr">46,000<span>+</span></div>
           <div class="abox-label">
             <span class="lang-ar">متابع Facebook</span>
             <span class="lang-en">Facebook Followers</span>
@@ -440,8 +404,8 @@
           <span class="lang-ar">تطوير البرمجيات على <bdi dir="ltr">X</bdi> في مصر</span>
           <span class="lang-en">Software Development on X in Egypt</span>
         </h3>
-        <img class="favikon-report" src="assets/images/favikon/mohamed-tamer-x-egypt-rank-17.webp"
-          width="1200" height="1500" loading="lazy" decoding="async"
+        <img class="favikon-report" src="assets/images/favikon/preview/mohamed-tamer-x-egypt-rank-17.webp"
+          width="600" height="750" loading="lazy" decoding="async"
           alt="تقرير Favikon لمحمد تامر: المرتبة 17 في تطوير البرمجيات على X في مصر، بتاريخ 8 سبتمبر 2026"
           data-alt-ar="تقرير Favikon لمحمد تامر: المرتبة 17 في تطوير البرمجيات على X في مصر، بتاريخ 8 سبتمبر 2026"
           data-alt-en="Favikon report for Mohamed Tamer: #17 in Software Development on X in Egypt, September 8, 2026">
@@ -464,8 +428,8 @@
           <span class="lang-ar">التصنيف العام لتطوير البرمجيات في مصر</span>
           <span class="lang-en">Overall Software Development in Egypt</span>
         </h3>
-        <img class="favikon-report" src="assets/images/favikon/mohamed-tamer-overall-egypt-rank-18.webp"
-          width="1121" height="1403" loading="lazy" decoding="async"
+        <img class="favikon-report" src="assets/images/favikon/preview/mohamed-tamer-overall-egypt-rank-18.webp"
+          width="600" height="751" loading="lazy" decoding="async"
           alt="تقرير Favikon لمحمد تامر: المرتبة 18 ضمن أفضل 200 صانع محتوى في التصنيف العام لتطوير البرمجيات في مصر، بتاريخ 3 أكتوبر 2026"
           data-alt-ar="تقرير Favikon لمحمد تامر: المرتبة 18 ضمن أفضل 200 صانع محتوى في التصنيف العام لتطوير البرمجيات في مصر، بتاريخ 3 أكتوبر 2026"
           data-alt-en="Favikon report for Mohamed Tamer: #18 among the Top 200 overall Software Development creators in Egypt, October 3, 2026">
@@ -488,8 +452,8 @@
           <span class="lang-ar">تطوير البرمجيات على <bdi dir="ltr">LinkedIn</bdi> في مصر</span>
           <span class="lang-en">Software Development on LinkedIn in Egypt</span>
         </h3>
-        <img class="favikon-report" src="assets/images/favikon/mohamed-tamer-linkedin-egypt-rank-50.webp"
-          width="1200" height="1500" loading="lazy" decoding="async"
+        <img class="favikon-report" src="assets/images/favikon/preview/mohamed-tamer-linkedin-egypt-rank-50.webp"
+          width="600" height="750" loading="lazy" decoding="async"
           alt="تقرير Favikon لمحمد تامر: المرتبة 50 في تطوير البرمجيات على LinkedIn في مصر، بتاريخ 8 سبتمبر 2026"
           data-alt-ar="تقرير Favikon لمحمد تامر: المرتبة 50 في تطوير البرمجيات على LinkedIn في مصر، بتاريخ 8 سبتمبر 2026"
           data-alt-en="Favikon report for Mohamed Tamer: #50 in Software Development on LinkedIn in Egypt, September 8, 2026">
@@ -513,7 +477,7 @@
       <span class="lang-ar">الخدمات</span>
       <span class="lang-en">Services</span>
     </div>
-    <div class="s-title"><span class="lang-ar">خدماتنا</span><span class="lang-en">Our Services</span></div>
+    <h2 class="s-title"><span class="lang-ar">خدماتنا</span><span class="lang-en">Our Services</span></h2>
     <p class="s-sub">
       <span class="lang-ar">تغطية شاملة لكل المجالات اللي محتاجها كـ Software Engineer.</span>
       <span class="lang-en">Comprehensive coverage for every field you need as a Software Engineer.</span>
@@ -591,49 +555,50 @@
   </section>
 
   <!-- COUNTRIES -->
-  <section class="countries-section">
+  <section class="countries-section" id="countries" aria-labelledby="countries-heading">
     <div class="s-tag">
       <span class="lang-ar">انتشار عالمي</span>
       <span class="lang-en">Global Reach</span>
     </div>
-    <div class="s-title">
+    <h2 class="s-title" id="countries-heading">
       <span class="lang-ar">البرنامج وصل لـ 14+ دولة</span>
       <span class="lang-en">Program reached 14+ countries</span>
-    </div>
+    </h2>
+    <!-- Match the hero requests. Lazy loading here can fetch the same flags twice in WebKit. -->
     <div class="countries-track">
-      <div class="country-pill"><img src="/assets/images/countries/egypt.png" alt="" loading="lazy" decoding="async" width="512" height="512" class="flag-img"><span><span
+      <div class="country-pill"><img src="assets/images/countries/preview/egypt.webp" alt="" fetchpriority="low" decoding="async" width="160" height="160" class="flag-img"><span><span
             class="lang-ar">مصر</span><span class="lang-en">Egypt</span></span>
       </div>
-      <div class="country-pill"><img src="/assets/images/countries/saudi-arabia.png" alt=""
-          loading="lazy" decoding="async" width="512" height="512" class="flag-img"><span><span class="lang-ar">السعودية</span><span class="lang-en">Saudi
+      <div class="country-pill"><img src="assets/images/countries/preview/saudi-arabia.webp" alt=""
+          fetchpriority="low" decoding="async" width="160" height="160" class="flag-img"><span><span class="lang-ar">السعودية</span><span class="lang-en">Saudi
             Arabia</span></span></div>
-      <div class="country-pill"><img src="/assets/images/countries/Syria.png" alt="" loading="lazy" decoding="async" width="512" height="512" class="flag-img"><span><span
+      <div class="country-pill"><img src="assets/images/countries/preview/Syria.webp" alt="" fetchpriority="low" decoding="async" width="160" height="160" class="flag-img"><span><span
             class="lang-ar">سوريا</span><span class="lang-en">Syria</span></span>
       </div>
-      <div class="country-pill"><img src="/assets/images/countries/jordan.png" alt="" loading="lazy" decoding="async" width="512" height="512" class="flag-img"><span><span
+      <div class="country-pill"><img src="assets/images/countries/preview/jordan.webp" alt="" fetchpriority="low" decoding="async" width="160" height="160" class="flag-img"><span><span
             class="lang-ar">الأردن</span><span class="lang-en">Jordan</span></span></div>
-      <div class="country-pill"><img src="/assets/images/countries/yemen.png" alt="" loading="lazy" decoding="async" width="512" height="512" class="flag-img"><span><span
+      <div class="country-pill"><img src="assets/images/countries/preview/yemen.webp" alt="" fetchpriority="low" decoding="async" width="160" height="160" class="flag-img"><span><span
             class="lang-ar">اليمن</span><span class="lang-en">Yemen</span></span>
       </div>
-      <div class="country-pill"><img src="/assets/images/countries/canada.png" alt="" loading="lazy" decoding="async" width="512" height="512" class="flag-img"><span><span
+      <div class="country-pill"><img src="assets/images/countries/preview/canada.webp" alt="" fetchpriority="low" decoding="async" width="160" height="160" class="flag-img"><span><span
             class="lang-ar">كندا</span><span class="lang-en">Canada</span></span>
       </div>
-      <div class="country-pill"><img src="/assets/images/countries/algeria.png" alt=""
-          loading="lazy" decoding="async" width="512" height="512" class="flag-img"><span><span class="lang-ar">الجزائر</span><span class="lang-en">Algeria</span></span></div>
-      <div class="country-pill"><img src="/assets/images/countries/kuwait.png" alt="" loading="lazy" decoding="async" width="512" height="512" class="flag-img"><span><span
+      <div class="country-pill"><img src="assets/images/countries/preview/algeria.webp" alt=""
+          fetchpriority="low" decoding="async" width="160" height="160" class="flag-img"><span><span class="lang-ar">الجزائر</span><span class="lang-en">Algeria</span></span></div>
+      <div class="country-pill"><img src="assets/images/countries/preview/kuwait.webp" alt="" fetchpriority="low" decoding="async" width="160" height="160" class="flag-img"><span><span
             class="lang-ar">الكويت</span><span class="lang-en">Kuwait</span></span></div>
-      <div class="country-pill"><img src="/assets/images/countries/lebanon.png" alt="" loading="lazy" decoding="async" width="512" height="512" class="flag-img"><span><span
+      <div class="country-pill"><img src="assets/images/countries/preview/lebanon.webp" alt="" fetchpriority="low" decoding="async" width="160" height="160" class="flag-img"><span><span
             class="lang-ar">لبنان</span><span class="lang-en">Lebanon</span></span></div>
-      <div class="country-pill"><img src="/assets/images/countries/morocco.png" alt=""
-          loading="lazy" decoding="async" width="512" height="512" class="flag-img"><span><span class="lang-ar">المغرب</span><span class="lang-en">Morocco</span></span></div>
-      <div class="country-pill"><img src="/assets/images/countries/united-states.png" alt=""
-          loading="lazy" decoding="async" width="512" height="512" class="flag-img"><span><span class="lang-ar">الولايات المتحدة</span><span class="lang-en">United
+      <div class="country-pill"><img src="assets/images/countries/preview/morocco.webp" alt=""
+          fetchpriority="low" decoding="async" width="160" height="160" class="flag-img"><span><span class="lang-ar">المغرب</span><span class="lang-en">Morocco</span></span></div>
+      <div class="country-pill"><img src="assets/images/countries/preview/united-states.webp" alt=""
+          fetchpriority="low" decoding="async" width="160" height="160" class="flag-img"><span><span class="lang-ar">الولايات المتحدة</span><span class="lang-en">United
             States</span></span></div>
-      <div class="country-pill"><img src="/assets/images/countries/palestine.png" alt=""
-          loading="lazy" decoding="async" width="512" height="512" class="flag-img"><span><span class="lang-ar">فلسطين</span><span class="lang-en">Palestine</span></span></div>
-      <div class="country-pill"><img src="/assets/images/countries/sweden.png" alt="" loading="lazy" decoding="async" width="512" height="512" class="flag-img"><span><span
+      <div class="country-pill"><img src="assets/images/countries/preview/palestine.webp" alt=""
+          fetchpriority="low" decoding="async" width="160" height="160" class="flag-img"><span><span class="lang-ar">فلسطين</span><span class="lang-en">Palestine</span></span></div>
+      <div class="country-pill"><img src="assets/images/countries/preview/sweden.webp" alt="" fetchpriority="low" decoding="async" width="160" height="160" class="flag-img"><span><span
             class="lang-ar">السويد</span><span class="lang-en">Sweden</span></span></div>
-      <div class="country-pill"><img src="/assets/images/countries/mauritania.png" alt="" loading="lazy" decoding="async" width="512" height="512" class="flag-img"><span><span
+      <div class="country-pill"><img src="assets/images/countries/preview/mauritania.webp" alt="" fetchpriority="low" decoding="async" width="160" height="160" class="flag-img"><span><span
             class="lang-ar">موريتانيا</span><span class="lang-en">Mauritania</span></span></div>
 
     </div>
@@ -645,10 +610,10 @@
       <span class="lang-ar">✦ الخطط والأسعار</span>
       <span class="lang-en">✦ Plans &amp; Pricing</span>
     </div>
-    <div class="s-title">
+    <h2 class="s-title">
       <span class="lang-ar">اختار الخطة المناسبة ليك</span>
       <span class="lang-en">Choose the right plan for you</span>
-    </div>
+    </h2>
     <p class="s-sub">
       <span class="lang-ar">4 خطط مختلفة حسب مستواك واحتياجاتك — كل جلسة 90 دقيقة!</span>
       <span class="lang-en">4 different plans depending on your level and needs — each session is 90 minutes!</span>
@@ -662,7 +627,7 @@
       <!-- Lite -->
       <div class="plan">
         <div class="plan-head">
-          <div class="plan-name">Lite Plan</div>
+          <h3 class="plan-name">Lite Plan</h3>
           <div class="plan-calls">1 <span class="lang-ar">مكالمة / شهر</span><span class="lang-en">Session /
               month</span></div>
         </div>
@@ -697,7 +662,7 @@
       <!-- Standard -->
       <div class="plan">
         <div class="plan-head">
-          <div class="plan-name">Standard Plan</div>
+          <h3 class="plan-name">Standard Plan</h3>
           <div class="plan-calls">2 <span class="lang-ar">مكالمات / شهر</span><span class="lang-en">Sessions /
               month</span></div>
         </div>
@@ -736,7 +701,7 @@
           <span class="lang-en">⭐ Best Seller</span>
         </div>
         <div class="plan-head">
-          <div class="plan-name">Pro Plan</div>
+          <h3 class="plan-name">Pro Plan</h3>
           <div class="plan-calls">4 <span class="lang-ar">مكالمات / شهر</span><span class="lang-en">Sessions /
               month</span></div>
         </div>
@@ -775,7 +740,7 @@
       <!-- Premium -->
       <div class="plan">
         <div class="plan-head">
-          <div class="plan-name">Premium Plan</div>
+          <h3 class="plan-name">Premium Plan</h3>
           <div class="plan-calls">8 <span class="lang-ar">مكالمات / شهر</span><span class="lang-en">Sessions /
               month</span></div>
         </div>
@@ -832,10 +797,10 @@
           <span class="lang-ar">احجز جلستك</span>
           <span class="lang-en">Book Your Session</span>
         </div>
-        <div class="s-title">
+        <h2 class="s-title">
           <span class="lang-ar">خطوة واحدة تغير مسارك</span>
           <span class="lang-en">One step to change your career</span>
-        </div>
+        </h2>
         <p class="s-sub">
           <span class="lang-ar">اختار الخطة المناسبة ليك واحجز دلوقتي.</span>
           <span class="lang-en">Choose the plan that suits you and book now.</span>
@@ -883,10 +848,10 @@
 
       <div class="booking-info">
         <div class="info-block">
-          <h4>
+          <h3>
             <span class="lang-ar">تفاصيل مهمة</span>
             <span class="lang-en">Important Details</span>
-          </h4>
+          </h3>
           <div class="info-item"><span class="ico" aria-hidden="true"><i aria-hidden="true" class="fa-regular fa-clock"></i></span>
             <div>
               <span class="lang-ar"><strong>مدة الجلسة</strong>90 دقيقة كاملة لكل مكالمة — ميزة مش موجودة في أي منصة
@@ -919,10 +884,10 @@
           </div>
         </div>
         <div class="info-block">
-          <h4>
+          <h3>
             <span class="lang-ar">تواصل مباشر</span>
             <span class="lang-en">Direct Contact</span>
-          </h4>
+          </h3>
           <div class="contact-direct">
             <a href="https://wa.me/201032105166" target="_blank" rel="noopener noreferrer" class="contact-btn wa-btn">
               <i aria-hidden="true" class="fab fa-whatsapp contact-icon"></i>
@@ -945,10 +910,10 @@
           </div>
         </div>
         <div class="info-block">
-          <h4>
+          <h3>
             <span class="lang-ar">تقييمات المتدربين</span>
             <span class="lang-en">Mentees Reviews</span>
-          </h4>
+          </h3>
           <a href="https://shorturl.at/qYjwF" target="_blank" rel="noopener noreferrer" class="reviews-link">
             <span class="lang-ar">شوف تقييمات المتدربين ←</span>
             <span class="lang-en">See mentees reviews ←</span>
@@ -959,121 +924,124 @@
   </section>
 
   <!-- TESTIMONIALS -->
-  <section class="t-section">
+  <section class="t-section" id="reviews">
     <div class="section-heading-centered">
       <div class="s-tag s-tag-centered">
         <span class="lang-ar">آراء المتدربين</span>
         <span class="lang-en">Trainees' Feedback</span>
       </div>
-      <div class="s-title">
+      <h2 class="s-title">
         <span class="lang-ar"><bdi dir="ltr">160+</bdi> تقييم لبرنامج الـ Mentorship</span>
         <span class="lang-en">160+ Mentorship Program Reviews</span>
-      </div>
+      </h2>
     </div>
-    <div class="reviews-slider-container reveal" role="region" aria-roledescription="carousel"
+    <div data-gallery="reviews" class="reviews-slider-container reveal" role="region" aria-roledescription="carousel"
       aria-label="تقييمات المتدربين" data-label-ar="تقييمات المتدربين" data-label-en="Mentee reviews">
       <button class="slider-btn slider-prev" type="button" aria-label="التقييمات السابقة"
         data-label-ar="التقييمات السابقة" data-label-en="Previous reviews"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
       <div class="reviews-slider" tabindex="0">
-        <div class="review-slide"><img src="assets/images/reviews-640/1.webp" srcset="assets/images/reviews-640/1.webp 640w, assets/images/reviews-960/1.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 1"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/2.webp" srcset="assets/images/reviews-640/2.webp 640w, assets/images/reviews-960/2.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 2"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/3.webp" srcset="assets/images/reviews-640/3.webp 640w, assets/images/reviews-960/3.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 3"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/4.webp" srcset="assets/images/reviews-640/4.webp 640w, assets/images/reviews-960/4.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 4"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/5.webp" srcset="assets/images/reviews-640/5.webp 640w, assets/images/reviews-960/5.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 5"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/6.webp" srcset="assets/images/reviews-640/6.webp 640w, assets/images/reviews-960/6.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 6"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/7.webp" srcset="assets/images/reviews-640/7.webp 640w, assets/images/reviews-960/7.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 7"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/8.webp" srcset="assets/images/reviews-640/8.webp 640w, assets/images/reviews-960/8.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 8"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/9.webp" srcset="assets/images/reviews-640/9.webp 640w, assets/images/reviews-960/9.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 9"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/10.webp" srcset="assets/images/reviews-640/10.webp 640w, assets/images/reviews-960/10.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 10"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/11.webp" srcset="assets/images/reviews-640/11.webp 640w, assets/images/reviews-960/11.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 11"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/12.webp" srcset="assets/images/reviews-640/12.webp 640w, assets/images/reviews-960/12.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 12"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/13.webp" srcset="assets/images/reviews-640/13.webp 640w, assets/images/reviews-960/13.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 13"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/14.webp" srcset="assets/images/reviews-640/14.webp 640w, assets/images/reviews-960/14.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 14"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/15.webp" srcset="assets/images/reviews-640/15.webp 640w, assets/images/reviews-960/15.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 15"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/16.webp" srcset="assets/images/reviews-640/16.webp 640w, assets/images/reviews-960/16.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 16"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/17.webp" srcset="assets/images/reviews-640/17.webp 640w, assets/images/reviews-960/17.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 17"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/18.webp" srcset="assets/images/reviews-640/18.webp 640w, assets/images/reviews-960/18.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 18"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/19.webp" srcset="assets/images/reviews-640/19.webp 640w, assets/images/reviews-960/19.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 19"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/20.webp" srcset="assets/images/reviews-640/20.webp 640w, assets/images/reviews-960/20.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 20"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/21.webp" srcset="assets/images/reviews-640/21.webp 640w, assets/images/reviews-960/21.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 21"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/22.webp" srcset="assets/images/reviews-640/22.webp 640w, assets/images/reviews-960/22.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 22"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/23.webp" srcset="assets/images/reviews-640/23.webp 640w, assets/images/reviews-960/23.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 23"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/24.webp" srcset="assets/images/reviews-640/24.webp 640w, assets/images/reviews-960/24.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 24"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/25.webp" srcset="assets/images/reviews-640/25.webp 640w, assets/images/reviews-960/25.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 25"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/26.webp" srcset="assets/images/reviews-640/26.webp 640w, assets/images/reviews-960/26.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 26"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/27.webp" srcset="assets/images/reviews-640/27.webp 640w, assets/images/reviews-960/27.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 27"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/28.webp" srcset="assets/images/reviews-640/28.webp 640w, assets/images/reviews-960/28.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 28"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/29.webp" srcset="assets/images/reviews-640/29.webp 640w, assets/images/reviews-960/29.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 29"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/30.webp" srcset="assets/images/reviews-640/30.webp 640w, assets/images/reviews-960/30.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 30"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/31.webp" srcset="assets/images/reviews-640/31.webp 640w, assets/images/reviews-960/31.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 31"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/32.webp" srcset="assets/images/reviews-640/32.webp 640w, assets/images/reviews-960/32.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 32"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/33.webp" srcset="assets/images/reviews-640/33.webp 640w, assets/images/reviews-960/33.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 33"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/34.webp" srcset="assets/images/reviews-640/34.webp 640w, assets/images/reviews-960/34.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 34"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/35.webp" srcset="assets/images/reviews-640/35.webp 640w, assets/images/reviews-960/35.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 35"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/36.webp" srcset="assets/images/reviews-640/36.webp 640w, assets/images/reviews-960/36.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 36"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/37.webp" srcset="assets/images/reviews-640/37.webp 640w, assets/images/reviews-960/37.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 37"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/38.webp" srcset="assets/images/reviews-640/38.webp 640w, assets/images/reviews-960/38.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 38"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/39.webp" srcset="assets/images/reviews-640/39.webp 640w, assets/images/reviews-960/39.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 39"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/40.webp" srcset="assets/images/reviews-640/40.webp 640w, assets/images/reviews-960/40.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 40"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/41.webp" srcset="assets/images/reviews-640/41.webp 640w, assets/images/reviews-960/41.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 41"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/42.webp" srcset="assets/images/reviews-640/42.webp 640w, assets/images/reviews-960/42.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 42"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/43.webp" srcset="assets/images/reviews-640/43.webp 640w, assets/images/reviews-960/43.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 43"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/44.webp" srcset="assets/images/reviews-640/44.webp 640w, assets/images/reviews-960/44.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 44"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/45.webp" srcset="assets/images/reviews-640/45.webp 640w, assets/images/reviews-960/45.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 45"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/46.webp" srcset="assets/images/reviews-640/46.webp 640w, assets/images/reviews-960/46.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 46"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/47.webp" srcset="assets/images/reviews-640/47.webp 640w, assets/images/reviews-960/47.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 47"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/48.webp" srcset="assets/images/reviews-640/48.webp 640w, assets/images/reviews-960/48.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 48"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/49.webp" srcset="assets/images/reviews-640/49.webp 640w, assets/images/reviews-960/49.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 49"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/50.webp" srcset="assets/images/reviews-640/50.webp 640w, assets/images/reviews-960/50.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 50"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/51.webp" srcset="assets/images/reviews-640/51.webp 640w, assets/images/reviews-960/51.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 51"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/52.webp" srcset="assets/images/reviews-640/52.webp 640w, assets/images/reviews-960/52.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 52"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/53.webp" srcset="assets/images/reviews-640/53.webp 640w, assets/images/reviews-960/53.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 53"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/54.webp" srcset="assets/images/reviews-640/54.webp 640w, assets/images/reviews-960/54.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 54"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/55.webp" srcset="assets/images/reviews-640/55.webp 640w, assets/images/reviews-960/55.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 55"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/56.webp" srcset="assets/images/reviews-640/56.webp 640w, assets/images/reviews-960/56.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 56"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/57.webp" srcset="assets/images/reviews-640/57.webp 640w, assets/images/reviews-960/57.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 57"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/58.webp" srcset="assets/images/reviews-640/58.webp 640w, assets/images/reviews-960/58.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 58"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/59.webp" srcset="assets/images/reviews-640/59.webp 640w, assets/images/reviews-960/59.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 59"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/60.webp" srcset="assets/images/reviews-640/60.webp 640w, assets/images/reviews-960/60.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 60"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/61.webp" srcset="assets/images/reviews-640/61.webp 640w, assets/images/reviews-960/61.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 61"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/62.webp" srcset="assets/images/reviews-640/62.webp 640w, assets/images/reviews-960/62.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 62"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/63.webp" srcset="assets/images/reviews-640/63.webp 640w, assets/images/reviews-960/63.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 63"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/64.webp" srcset="assets/images/reviews-640/64.webp 640w, assets/images/reviews-960/64.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 64"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/65.webp" srcset="assets/images/reviews-640/65.webp 640w, assets/images/reviews-960/65.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 65"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/66.webp" srcset="assets/images/reviews-640/66.webp 640w, assets/images/reviews-960/66.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 66"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/67.webp" srcset="assets/images/reviews-640/67.webp 640w, assets/images/reviews-960/67.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 67"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/68.webp" srcset="assets/images/reviews-640/68.webp 640w, assets/images/reviews-960/68.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 68"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/69.webp" srcset="assets/images/reviews-640/69.webp 640w, assets/images/reviews-960/69.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 69"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/70.webp" srcset="assets/images/reviews-640/70.webp 640w, assets/images/reviews-960/70.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 70"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/71.webp" srcset="assets/images/reviews-640/71.webp 640w, assets/images/reviews-960/71.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 71"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/72.webp" srcset="assets/images/reviews-640/72.webp 640w, assets/images/reviews-960/72.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 72"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/73.webp" srcset="assets/images/reviews-640/73.webp 640w, assets/images/reviews-960/73.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 73"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/74.webp" srcset="assets/images/reviews-640/74.webp 640w, assets/images/reviews-960/74.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 74"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/75.webp" srcset="assets/images/reviews-640/75.webp 640w, assets/images/reviews-960/75.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 75"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/76.webp" srcset="assets/images/reviews-640/76.webp 640w, assets/images/reviews-960/76.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 76"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/77.webp" srcset="assets/images/reviews-640/77.webp 640w, assets/images/reviews-960/77.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 77"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/78.webp" srcset="assets/images/reviews-640/78.webp 640w, assets/images/reviews-960/78.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 78"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/79.webp" srcset="assets/images/reviews-640/79.webp 640w, assets/images/reviews-960/79.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 79"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/80.webp" srcset="assets/images/reviews-640/80.webp 640w, assets/images/reviews-960/80.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 80"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/81.webp" srcset="assets/images/reviews-640/81.webp 640w, assets/images/reviews-960/81.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 81"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/82.webp" srcset="assets/images/reviews-640/82.webp 640w, assets/images/reviews-960/82.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 82"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/83.webp" srcset="assets/images/reviews-640/83.webp 640w, assets/images/reviews-960/83.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 83"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/84.webp" srcset="assets/images/reviews-640/84.webp 640w, assets/images/reviews-960/84.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 84"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/85.webp" srcset="assets/images/reviews-640/85.webp 640w, assets/images/reviews-960/85.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 85"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/86.webp" srcset="assets/images/reviews-640/86.webp 640w, assets/images/reviews-960/86.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 86"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/87.webp" srcset="assets/images/reviews-640/87.webp 640w, assets/images/reviews-960/87.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 87"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/88.webp" srcset="assets/images/reviews-640/88.webp 640w, assets/images/reviews-960/88.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 88"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/89.webp" srcset="assets/images/reviews-640/89.webp 640w, assets/images/reviews-960/89.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 89"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/90.webp" srcset="assets/images/reviews-640/90.webp 640w, assets/images/reviews-960/90.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 90"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/91.webp" srcset="assets/images/reviews-640/91.webp 640w, assets/images/reviews-960/91.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 91"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/92.webp" srcset="assets/images/reviews-640/92.webp 640w, assets/images/reviews-960/92.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 92"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/93.webp" srcset="assets/images/reviews-640/93.webp 640w, assets/images/reviews-960/93.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 93"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/94.webp" srcset="assets/images/reviews-640/94.webp 640w, assets/images/reviews-960/94.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 94"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/95.webp" srcset="assets/images/reviews-640/95.webp 640w, assets/images/reviews-960/95.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 95"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/96.webp" srcset="assets/images/reviews-640/96.webp 640w, assets/images/reviews-960/96.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 96"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/97.webp" srcset="assets/images/reviews-640/97.webp 640w, assets/images/reviews-960/97.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 97"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/98.webp" srcset="assets/images/reviews-640/98.webp 640w, assets/images/reviews-960/98.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 98"></div>
-        <div class="review-slide"><img src="assets/images/reviews-640/99.webp" srcset="assets/images/reviews-640/99.webp 640w, assets/images/reviews-960/99.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 99"></div>
+        <!-- reviews start -->
+        <div class="review-slide"><a href="assets/images/reviews-960/1.webp?v=f138d330ff5f"><img src="assets/images/reviews-640/1.webp?v=42282c7031ef" srcset="assets/images/reviews-640/1.webp?v=42282c7031ef 640w, assets/images/reviews-960/1.webp?v=f138d330ff5f 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 1"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/2.webp?v=6646a45dbeac"><img src="assets/images/reviews-640/2.webp?v=04bb72d41f3b" srcset="assets/images/reviews-640/2.webp?v=04bb72d41f3b 640w, assets/images/reviews-960/2.webp?v=6646a45dbeac 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 2"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/3.webp?v=7a6ee2e4d5ea"><img src="assets/images/reviews-640/3.webp?v=494c5edb70c0" srcset="assets/images/reviews-640/3.webp?v=494c5edb70c0 640w, assets/images/reviews-960/3.webp?v=7a6ee2e4d5ea 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 3"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/4.webp?v=8d0dc80f0159"><img src="assets/images/reviews-640/4.webp?v=c9a25d7f008b" srcset="assets/images/reviews-640/4.webp?v=c9a25d7f008b 640w, assets/images/reviews-960/4.webp?v=8d0dc80f0159 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 4"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/5.webp?v=bc532e067f0e"><img src="assets/images/reviews-640/5.webp?v=e2235b4cf8df" srcset="assets/images/reviews-640/5.webp?v=e2235b4cf8df 640w, assets/images/reviews-960/5.webp?v=bc532e067f0e 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 5"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/6.webp?v=ddb2ff40fa9c"><img src="assets/images/reviews-640/6.webp?v=dbc443c36ca0" srcset="assets/images/reviews-640/6.webp?v=dbc443c36ca0 640w, assets/images/reviews-960/6.webp?v=ddb2ff40fa9c 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 6"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/7.webp?v=f23f858c87d9"><img src="assets/images/reviews-640/7.webp?v=44e016bf4a8c" srcset="assets/images/reviews-640/7.webp?v=44e016bf4a8c 640w, assets/images/reviews-960/7.webp?v=f23f858c87d9 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 7"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/8.webp?v=e4fd0d14b43f"><img src="assets/images/reviews-640/8.webp?v=5040f7621613" srcset="assets/images/reviews-640/8.webp?v=5040f7621613 640w, assets/images/reviews-960/8.webp?v=e4fd0d14b43f 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 8"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/9.webp?v=3187442c2042"><img src="assets/images/reviews-640/9.webp?v=ad229031373e" srcset="assets/images/reviews-640/9.webp?v=ad229031373e 640w, assets/images/reviews-960/9.webp?v=3187442c2042 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 9"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/10.webp?v=28b07c8250b2"><img src="assets/images/reviews-640/10.webp?v=eab33667a47e" srcset="assets/images/reviews-640/10.webp?v=eab33667a47e 640w, assets/images/reviews-960/10.webp?v=28b07c8250b2 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 10"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/11.webp?v=adcaf7751b2a"><img src="assets/images/reviews-640/11.webp?v=987a6eb344fe" srcset="assets/images/reviews-640/11.webp?v=987a6eb344fe 640w, assets/images/reviews-960/11.webp?v=adcaf7751b2a 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 11"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/12.webp?v=ac63aef52c94"><img src="assets/images/reviews-640/12.webp?v=5665dfc79b19" srcset="assets/images/reviews-640/12.webp?v=5665dfc79b19 640w, assets/images/reviews-960/12.webp?v=ac63aef52c94 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 12"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/13.webp?v=0567f93661db"><img src="assets/images/reviews-640/13.webp?v=54bdecd6cfaa" srcset="assets/images/reviews-640/13.webp?v=54bdecd6cfaa 640w, assets/images/reviews-960/13.webp?v=0567f93661db 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="متدربة بتشارك خبر قبولها في وظيفة جديدة" data-source="5849b26f801ffd31398792afe999389136f2a9fb9578e992075fbe84692730d5" data-alt-ar="متدربة بتشارك خبر قبولها في وظيفة جديدة" data-alt-en="A mentee shares news of a job offer"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/14.webp?v=d18a121daf83"><img src="assets/images/reviews-640/14.webp?v=f4ca2da1d952" srcset="assets/images/reviews-640/14.webp?v=f4ca2da1d952 640w, assets/images/reviews-960/14.webp?v=d18a121daf83 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 14"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/15.webp?v=924af17b7dcf"><img src="assets/images/reviews-640/15.webp?v=43abf000dd5e" srcset="assets/images/reviews-640/15.webp?v=43abf000dd5e 640w, assets/images/reviews-960/15.webp?v=924af17b7dcf 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 15"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/16.webp?v=3fab1c1c7b26"><img src="assets/images/reviews-640/16.webp?v=acf2c54c8334" srcset="assets/images/reviews-640/16.webp?v=acf2c54c8334 640w, assets/images/reviews-960/16.webp?v=3fab1c1c7b26 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 16"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/17.webp?v=a577f3bd75f1"><img src="assets/images/reviews-640/17.webp?v=e8d270bce799" srcset="assets/images/reviews-640/17.webp?v=e8d270bce799 640w, assets/images/reviews-960/17.webp?v=a577f3bd75f1 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 17"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/18.webp?v=c65856ed0c7a"><img src="assets/images/reviews-640/18.webp?v=532f1cb4a637" srcset="assets/images/reviews-640/18.webp?v=532f1cb4a637 640w, assets/images/reviews-960/18.webp?v=c65856ed0c7a 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 18"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/19.webp?v=87eb8702e43f"><img src="assets/images/reviews-640/19.webp?v=47d43a170437" srcset="assets/images/reviews-640/19.webp?v=47d43a170437 640w, assets/images/reviews-960/19.webp?v=87eb8702e43f 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 19"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/20.webp?v=34421f42dbe5"><img src="assets/images/reviews-640/20.webp?v=0f0bfb53792d" srcset="assets/images/reviews-640/20.webp?v=0f0bfb53792d 640w, assets/images/reviews-960/20.webp?v=34421f42dbe5 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 20"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/21.webp?v=7c5b5ba0929d"><img src="assets/images/reviews-640/21.webp?v=c87df634fd8d" srcset="assets/images/reviews-640/21.webp?v=c87df634fd8d 640w, assets/images/reviews-960/21.webp?v=7c5b5ba0929d 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 21"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/22.webp?v=a351ca750500"><img src="assets/images/reviews-640/22.webp?v=121f7ce9f0ff" srcset="assets/images/reviews-640/22.webp?v=121f7ce9f0ff 640w, assets/images/reviews-960/22.webp?v=a351ca750500 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 22"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/23.webp?v=86911ec4175f"><img src="assets/images/reviews-640/23.webp?v=ec4736b6a57d" srcset="assets/images/reviews-640/23.webp?v=ec4736b6a57d 640w, assets/images/reviews-960/23.webp?v=86911ec4175f 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 23"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/24.webp?v=d4be02c9cb95"><img src="assets/images/reviews-640/24.webp?v=47d0c34fb904" srcset="assets/images/reviews-640/24.webp?v=47d0c34fb904 640w, assets/images/reviews-960/24.webp?v=d4be02c9cb95 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 24"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/25.webp?v=dc48806430bc"><img src="assets/images/reviews-640/25.webp?v=728df90d9298" srcset="assets/images/reviews-640/25.webp?v=728df90d9298 640w, assets/images/reviews-960/25.webp?v=dc48806430bc 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 25"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/26.webp?v=c585ec83a166"><img src="assets/images/reviews-640/26.webp?v=b85232aa2f2d" srcset="assets/images/reviews-640/26.webp?v=b85232aa2f2d 640w, assets/images/reviews-960/26.webp?v=c585ec83a166 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 26"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/27.webp?v=a0133fd53bce"><img src="assets/images/reviews-640/27.webp?v=03c4164f93a0" srcset="assets/images/reviews-640/27.webp?v=03c4164f93a0 640w, assets/images/reviews-960/27.webp?v=a0133fd53bce 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 27"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/28.webp?v=f064e4108583"><img src="assets/images/reviews-640/28.webp?v=a736ddcf43e0" srcset="assets/images/reviews-640/28.webp?v=a736ddcf43e0 640w, assets/images/reviews-960/28.webp?v=f064e4108583 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 28"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/29.webp?v=f4b3daf6ba37"><img src="assets/images/reviews-640/29.webp?v=b3d3605fd72e" srcset="assets/images/reviews-640/29.webp?v=b3d3605fd72e 640w, assets/images/reviews-960/29.webp?v=f4b3daf6ba37 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 29"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/30.webp?v=6fa8dd68ca76"><img src="assets/images/reviews-640/30.webp?v=383402fa5833" srcset="assets/images/reviews-640/30.webp?v=383402fa5833 640w, assets/images/reviews-960/30.webp?v=6fa8dd68ca76 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 30"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/31.webp?v=1f44748bddd2"><img src="assets/images/reviews-640/31.webp?v=948f1cc3bda8" srcset="assets/images/reviews-640/31.webp?v=948f1cc3bda8 640w, assets/images/reviews-960/31.webp?v=1f44748bddd2 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 31"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/32.webp?v=e9b3ef74f5c5"><img src="assets/images/reviews-640/32.webp?v=8d257f629e65" srcset="assets/images/reviews-640/32.webp?v=8d257f629e65 640w, assets/images/reviews-960/32.webp?v=e9b3ef74f5c5 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 32"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/33.webp?v=46976da2e9b3"><img src="assets/images/reviews-640/33.webp?v=a4f5a5b11523" srcset="assets/images/reviews-640/33.webp?v=a4f5a5b11523 640w, assets/images/reviews-960/33.webp?v=46976da2e9b3 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 33"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/34.webp?v=b0628f718854"><img src="assets/images/reviews-640/34.webp?v=e098f9184638" srcset="assets/images/reviews-640/34.webp?v=e098f9184638 640w, assets/images/reviews-960/34.webp?v=b0628f718854 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 34"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/35.webp?v=e0a1e6e5e8fe"><img src="assets/images/reviews-640/35.webp?v=da96de05c70b" srcset="assets/images/reviews-640/35.webp?v=da96de05c70b 640w, assets/images/reviews-960/35.webp?v=e0a1e6e5e8fe 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 35"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/36.webp?v=a256a7af7a27"><img src="assets/images/reviews-640/36.webp?v=c5ae3e2e6fbb" srcset="assets/images/reviews-640/36.webp?v=c5ae3e2e6fbb 640w, assets/images/reviews-960/36.webp?v=a256a7af7a27 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 36"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/37.webp?v=dbc3ba9e0e31"><img src="assets/images/reviews-640/37.webp?v=d940e0b265dd" srcset="assets/images/reviews-640/37.webp?v=d940e0b265dd 640w, assets/images/reviews-960/37.webp?v=dbc3ba9e0e31 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 37"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/38.webp?v=ccf1cf00867f"><img src="assets/images/reviews-640/38.webp?v=bf912406588e" srcset="assets/images/reviews-640/38.webp?v=bf912406588e 640w, assets/images/reviews-960/38.webp?v=ccf1cf00867f 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 38"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/39.webp?v=0e4f2794739c"><img src="assets/images/reviews-640/39.webp?v=29c5e93abf15" srcset="assets/images/reviews-640/39.webp?v=29c5e93abf15 640w, assets/images/reviews-960/39.webp?v=0e4f2794739c 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 39"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/40.webp?v=968fb5fb6cd1"><img src="assets/images/reviews-640/40.webp?v=509d4fd29a1c" srcset="assets/images/reviews-640/40.webp?v=509d4fd29a1c 640w, assets/images/reviews-960/40.webp?v=968fb5fb6cd1 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 40"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/41.webp?v=5c1d1c7558a0"><img src="assets/images/reviews-640/41.webp?v=7f86ff0743b9" srcset="assets/images/reviews-640/41.webp?v=7f86ff0743b9 640w, assets/images/reviews-960/41.webp?v=5c1d1c7558a0 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 41"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/42.webp?v=dff4c0e0b273"><img src="assets/images/reviews-640/42.webp?v=bdca57342cb9" srcset="assets/images/reviews-640/42.webp?v=bdca57342cb9 640w, assets/images/reviews-960/42.webp?v=dff4c0e0b273 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 42"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/43.webp?v=2f96935a798d"><img src="assets/images/reviews-640/43.webp?v=3621767c359b" srcset="assets/images/reviews-640/43.webp?v=3621767c359b 640w, assets/images/reviews-960/43.webp?v=2f96935a798d 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 43"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/44.webp?v=dfc807737be9"><img src="assets/images/reviews-640/44.webp?v=64c2bd4a5a4e" srcset="assets/images/reviews-640/44.webp?v=64c2bd4a5a4e 640w, assets/images/reviews-960/44.webp?v=dfc807737be9 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 44"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/45.webp?v=6b9200aa1a4f"><img src="assets/images/reviews-640/45.webp?v=fbf3d386b901" srcset="assets/images/reviews-640/45.webp?v=fbf3d386b901 640w, assets/images/reviews-960/45.webp?v=6b9200aa1a4f 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 45"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/46.webp?v=64319e512f62"><img src="assets/images/reviews-640/46.webp?v=edb1174708f7" srcset="assets/images/reviews-640/46.webp?v=edb1174708f7 640w, assets/images/reviews-960/46.webp?v=64319e512f62 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 46"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/47.webp?v=a4391055542c"><img src="assets/images/reviews-640/47.webp?v=8f26d937616f" srcset="assets/images/reviews-640/47.webp?v=8f26d937616f 640w, assets/images/reviews-960/47.webp?v=a4391055542c 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 47"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/48.webp?v=984c772fb02b"><img src="assets/images/reviews-640/48.webp?v=857ca282d4dd" srcset="assets/images/reviews-640/48.webp?v=857ca282d4dd 640w, assets/images/reviews-960/48.webp?v=984c772fb02b 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 48"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/49.webp?v=1e2ea891d53f"><img src="assets/images/reviews-640/49.webp?v=b8469e850390" srcset="assets/images/reviews-640/49.webp?v=b8469e850390 640w, assets/images/reviews-960/49.webp?v=1e2ea891d53f 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 49"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/50.webp?v=6ad573706501"><img src="assets/images/reviews-640/50.webp?v=bd7db1c9abba" srcset="assets/images/reviews-640/50.webp?v=bd7db1c9abba 640w, assets/images/reviews-960/50.webp?v=6ad573706501 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 50"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/51.webp?v=3c69ac06952a"><img src="assets/images/reviews-640/51.webp?v=803bd9c623b5" srcset="assets/images/reviews-640/51.webp?v=803bd9c623b5 640w, assets/images/reviews-960/51.webp?v=3c69ac06952a 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 51"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/52.webp?v=706e394c4bff"><img src="assets/images/reviews-640/52.webp?v=0048b77cb8ea" srcset="assets/images/reviews-640/52.webp?v=0048b77cb8ea 640w, assets/images/reviews-960/52.webp?v=706e394c4bff 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 52"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/53.webp?v=b7d2412882d0"><img src="assets/images/reviews-640/53.webp?v=45878af56b32" srcset="assets/images/reviews-640/53.webp?v=45878af56b32 640w, assets/images/reviews-960/53.webp?v=b7d2412882d0 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 53"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/54.webp?v=e0c4cc017c79"><img src="assets/images/reviews-640/54.webp?v=6e70080c3299" srcset="assets/images/reviews-640/54.webp?v=6e70080c3299 640w, assets/images/reviews-960/54.webp?v=e0c4cc017c79 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 54"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/55.webp?v=f301b4fc461d"><img src="assets/images/reviews-640/55.webp?v=781fa24d76c4" srcset="assets/images/reviews-640/55.webp?v=781fa24d76c4 640w, assets/images/reviews-960/55.webp?v=f301b4fc461d 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 55"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/56.webp?v=ed1931ee28e1"><img src="assets/images/reviews-640/56.webp?v=f087adbdb5ac" srcset="assets/images/reviews-640/56.webp?v=f087adbdb5ac 640w, assets/images/reviews-960/56.webp?v=ed1931ee28e1 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 56"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/57.webp?v=49c21e2d5766"><img src="assets/images/reviews-640/57.webp?v=d83a7a52b9a0" srcset="assets/images/reviews-640/57.webp?v=d83a7a52b9a0 640w, assets/images/reviews-960/57.webp?v=49c21e2d5766 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 57"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/58.webp?v=5c00fb8557ba"><img src="assets/images/reviews-640/58.webp?v=f1d08d9ab537" srcset="assets/images/reviews-640/58.webp?v=f1d08d9ab537 640w, assets/images/reviews-960/58.webp?v=5c00fb8557ba 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 58"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/59.webp?v=185b21cbd0ad"><img src="assets/images/reviews-640/59.webp?v=496db8655571" srcset="assets/images/reviews-640/59.webp?v=496db8655571 640w, assets/images/reviews-960/59.webp?v=185b21cbd0ad 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 59"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/60.webp?v=fad7eeb45bac"><img src="assets/images/reviews-640/60.webp?v=b619997cb5a1" srcset="assets/images/reviews-640/60.webp?v=b619997cb5a1 640w, assets/images/reviews-960/60.webp?v=fad7eeb45bac 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 60"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/61.webp?v=881ffdf7cf05"><img src="assets/images/reviews-640/61.webp?v=f2fdca768dbf" srcset="assets/images/reviews-640/61.webp?v=f2fdca768dbf 640w, assets/images/reviews-960/61.webp?v=881ffdf7cf05 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 61"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/62.webp?v=32a3a46eaa9a"><img src="assets/images/reviews-640/62.webp?v=8b35d33be9e9" srcset="assets/images/reviews-640/62.webp?v=8b35d33be9e9 640w, assets/images/reviews-960/62.webp?v=32a3a46eaa9a 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 62"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/63.webp?v=ceb3981520fe"><img src="assets/images/reviews-640/63.webp?v=50c2d216ede3" srcset="assets/images/reviews-640/63.webp?v=50c2d216ede3 640w, assets/images/reviews-960/63.webp?v=ceb3981520fe 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 63"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/64.webp?v=0df23296cb79"><img src="assets/images/reviews-640/64.webp?v=a228863aa349" srcset="assets/images/reviews-640/64.webp?v=a228863aa349 640w, assets/images/reviews-960/64.webp?v=0df23296cb79 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 64"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/65.webp?v=1d69db6a7564"><img src="assets/images/reviews-640/65.webp?v=aa7eb6886d26" srcset="assets/images/reviews-640/65.webp?v=aa7eb6886d26 640w, assets/images/reviews-960/65.webp?v=1d69db6a7564 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 65"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/66.webp?v=c3286779c299"><img src="assets/images/reviews-640/66.webp?v=4d660ae15c68" srcset="assets/images/reviews-640/66.webp?v=4d660ae15c68 640w, assets/images/reviews-960/66.webp?v=c3286779c299 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 66"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/67.webp?v=1ccd08fc2d48"><img src="assets/images/reviews-640/67.webp?v=ea01ead3033d" srcset="assets/images/reviews-640/67.webp?v=ea01ead3033d 640w, assets/images/reviews-960/67.webp?v=1ccd08fc2d48 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 67"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/68.webp?v=9937f11d7bc0"><img src="assets/images/reviews-640/68.webp?v=2559919dacda" srcset="assets/images/reviews-640/68.webp?v=2559919dacda 640w, assets/images/reviews-960/68.webp?v=9937f11d7bc0 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 68"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/69.webp?v=36049ee61875"><img src="assets/images/reviews-640/69.webp?v=ca5ea145232d" srcset="assets/images/reviews-640/69.webp?v=ca5ea145232d 640w, assets/images/reviews-960/69.webp?v=36049ee61875 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 69"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/70.webp?v=7f985f2ed4de"><img src="assets/images/reviews-640/70.webp?v=6bdef42e0497" srcset="assets/images/reviews-640/70.webp?v=6bdef42e0497 640w, assets/images/reviews-960/70.webp?v=7f985f2ed4de 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 70"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/71.webp?v=88f73739b6e2"><img src="assets/images/reviews-640/71.webp?v=146913c6c142" srcset="assets/images/reviews-640/71.webp?v=146913c6c142 640w, assets/images/reviews-960/71.webp?v=88f73739b6e2 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 71"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/72.webp?v=bd7f8228827d"><img src="assets/images/reviews-640/72.webp?v=00b0a8c9b2be" srcset="assets/images/reviews-640/72.webp?v=00b0a8c9b2be 640w, assets/images/reviews-960/72.webp?v=bd7f8228827d 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 72"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/73.webp?v=b094fc999799"><img src="assets/images/reviews-640/73.webp?v=b38e6ea9840b" srcset="assets/images/reviews-640/73.webp?v=b38e6ea9840b 640w, assets/images/reviews-960/73.webp?v=b094fc999799 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 73"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/74.webp?v=3255b5012b3f"><img src="assets/images/reviews-640/74.webp?v=c2ac266ef4b6" srcset="assets/images/reviews-640/74.webp?v=c2ac266ef4b6 640w, assets/images/reviews-960/74.webp?v=3255b5012b3f 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 74"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/75.webp?v=2c5a02d3eea6"><img src="assets/images/reviews-640/75.webp?v=8bc71cc46e7a" srcset="assets/images/reviews-640/75.webp?v=8bc71cc46e7a 640w, assets/images/reviews-960/75.webp?v=2c5a02d3eea6 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 75"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/76.webp?v=f90dcdf438eb"><img src="assets/images/reviews-640/76.webp?v=546db50b99cf" srcset="assets/images/reviews-640/76.webp?v=546db50b99cf 640w, assets/images/reviews-960/76.webp?v=f90dcdf438eb 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 76"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/77.webp?v=6928579c042b"><img src="assets/images/reviews-640/77.webp?v=5e454b5e3d6f" srcset="assets/images/reviews-640/77.webp?v=5e454b5e3d6f 640w, assets/images/reviews-960/77.webp?v=6928579c042b 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 77"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/78.webp?v=2975a3980e92"><img src="assets/images/reviews-640/78.webp?v=c754ad8f11d0" srcset="assets/images/reviews-640/78.webp?v=c754ad8f11d0 640w, assets/images/reviews-960/78.webp?v=2975a3980e92 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 78"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/79.webp?v=1108bc840564"><img src="assets/images/reviews-640/79.webp?v=19a5eb6926bb" srcset="assets/images/reviews-640/79.webp?v=19a5eb6926bb 640w, assets/images/reviews-960/79.webp?v=1108bc840564 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 79"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/80.webp?v=274466c00e1d"><img src="assets/images/reviews-640/80.webp?v=943243496fcf" srcset="assets/images/reviews-640/80.webp?v=943243496fcf 640w, assets/images/reviews-960/80.webp?v=274466c00e1d 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 80"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/81.webp?v=0009e039e644"><img src="assets/images/reviews-640/81.webp?v=9646ae7c6cd4" srcset="assets/images/reviews-640/81.webp?v=9646ae7c6cd4 640w, assets/images/reviews-960/81.webp?v=0009e039e644 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 81"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/82.webp?v=9e6b1eb7237b"><img src="assets/images/reviews-640/82.webp?v=cd23628ffab7" srcset="assets/images/reviews-640/82.webp?v=cd23628ffab7 640w, assets/images/reviews-960/82.webp?v=9e6b1eb7237b 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 82"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/83.webp?v=ec15889a2a7b"><img src="assets/images/reviews-640/83.webp?v=a5210a80f2c4" srcset="assets/images/reviews-640/83.webp?v=a5210a80f2c4 640w, assets/images/reviews-960/83.webp?v=ec15889a2a7b 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 83"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/84.webp?v=7bb968b9bf03"><img src="assets/images/reviews-640/84.webp?v=9941f5582012" srcset="assets/images/reviews-640/84.webp?v=9941f5582012 640w, assets/images/reviews-960/84.webp?v=7bb968b9bf03 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 84"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/85.webp?v=b025cc010c9a"><img src="assets/images/reviews-640/85.webp?v=56f9e862468f" srcset="assets/images/reviews-640/85.webp?v=56f9e862468f 640w, assets/images/reviews-960/85.webp?v=b025cc010c9a 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 85"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/86.webp?v=62ca0140c07f"><img src="assets/images/reviews-640/86.webp?v=8501f1a57681" srcset="assets/images/reviews-640/86.webp?v=8501f1a57681 640w, assets/images/reviews-960/86.webp?v=62ca0140c07f 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 86"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/87.webp?v=d586f8d6f42a"><img src="assets/images/reviews-640/87.webp?v=302e3d17afaf" srcset="assets/images/reviews-640/87.webp?v=302e3d17afaf 640w, assets/images/reviews-960/87.webp?v=d586f8d6f42a 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 87"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/88.webp?v=5a01b262271a"><img src="assets/images/reviews-640/88.webp?v=79ae6a699ac9" srcset="assets/images/reviews-640/88.webp?v=79ae6a699ac9 640w, assets/images/reviews-960/88.webp?v=5a01b262271a 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 88"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/89.webp?v=e0b334bf7c67"><img src="assets/images/reviews-640/89.webp?v=16f0aeca839e" srcset="assets/images/reviews-640/89.webp?v=16f0aeca839e 640w, assets/images/reviews-960/89.webp?v=e0b334bf7c67 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 89"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/90.webp?v=effc92f53e62"><img src="assets/images/reviews-640/90.webp?v=107a1aa8cbae" srcset="assets/images/reviews-640/90.webp?v=107a1aa8cbae 640w, assets/images/reviews-960/90.webp?v=effc92f53e62 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 90"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/91.webp?v=a505e7bd1ec6"><img src="assets/images/reviews-640/91.webp?v=88ae71e154a1" srcset="assets/images/reviews-640/91.webp?v=88ae71e154a1 640w, assets/images/reviews-960/91.webp?v=a505e7bd1ec6 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 91"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/92.webp?v=14a37562993d"><img src="assets/images/reviews-640/92.webp?v=e9bd1e6e7146" srcset="assets/images/reviews-640/92.webp?v=e9bd1e6e7146 640w, assets/images/reviews-960/92.webp?v=14a37562993d 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 92"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/93.webp?v=cd793b6f4444"><img src="assets/images/reviews-640/93.webp?v=1a431bbd406f" srcset="assets/images/reviews-640/93.webp?v=1a431bbd406f 640w, assets/images/reviews-960/93.webp?v=cd793b6f4444 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 93"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/94.webp?v=34d12e3baa50"><img src="assets/images/reviews-640/94.webp?v=02bb53c465bc" srcset="assets/images/reviews-640/94.webp?v=02bb53c465bc 640w, assets/images/reviews-960/94.webp?v=34d12e3baa50 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 94"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/95.webp?v=01d6f2b51bb9"><img src="assets/images/reviews-640/95.webp?v=afcc91683711" srcset="assets/images/reviews-640/95.webp?v=afcc91683711 640w, assets/images/reviews-960/95.webp?v=01d6f2b51bb9 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 95"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/96.webp?v=fb8af91201a9"><img src="assets/images/reviews-640/96.webp?v=bfb66ee20937" srcset="assets/images/reviews-640/96.webp?v=bfb66ee20937 640w, assets/images/reviews-960/96.webp?v=fb8af91201a9 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 96"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/97.webp?v=f079bfe5d93c"><img src="assets/images/reviews-640/97.webp?v=36abba9527da" srcset="assets/images/reviews-640/97.webp?v=36abba9527da 640w, assets/images/reviews-960/97.webp?v=f079bfe5d93c 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 97"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/98.webp?v=3e55ced23b9a"><img src="assets/images/reviews-640/98.webp?v=c7208d01a421" srcset="assets/images/reviews-640/98.webp?v=c7208d01a421 640w, assets/images/reviews-960/98.webp?v=3e55ced23b9a 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 98"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/99.webp?v=41b28fecffe1"><img src="assets/images/reviews-640/99.webp?v=0d27c3a8caa1" srcset="assets/images/reviews-640/99.webp?v=0d27c3a8caa1 640w, assets/images/reviews-960/99.webp?v=41b28fecffe1 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 99"></a></div>
+        <div class="review-slide"><a href="assets/images/reviews-960/100.webp?v=32bafd8fcb93"><img src="assets/images/reviews-640/100.webp?v=f3c2d6c7efd0" srcset="assets/images/reviews-640/100.webp?v=f3c2d6c7efd0 640w, assets/images/reviews-960/100.webp?v=32bafd8fcb93 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="تقييم متدرب 100"></a></div>
+        <!-- reviews end -->
       </div>
       <button class="slider-btn slider-next" type="button" aria-label="التقييمات التالية"
         data-label-ar="التقييمات التالية" data-label-en="Next reviews"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
@@ -1088,27 +1056,30 @@
 
 
   <!-- TESTIMONIALS 2 -->
-  <section class="t-section">
+  <section class="t-section" id="achievements">
     <div class="section-heading-centered">
       <div class="s-tag s-tag-centered">
         <span class="lang-ar">إنجازات المتدربين</span>
         <span class="lang-en">Trainees' Achievements</span>
       </div>
-      <div class="s-title section-title-ltr">
-        <span class="lang-ar">Mentorship Achievements : Success Stories &amp; Job Placements 💼</span>
-        <span class="lang-en">Mentorship Achievements : Success Stories &amp; Job Placements 💼</span>
-      </div>
+      <h2 class="s-title">
+        <span class="lang-ar">قصص النجاح وفرص العمل</span>
+        <span class="lang-en">Success stories and job offers</span>
+      </h2>
     </div>
-    <div class="reviews-slider-container reveal" role="region" aria-roledescription="carousel"
+    <div data-gallery="achievements" class="reviews-slider-container reveal" role="region" aria-roledescription="carousel"
       aria-label="إنجازات المتدربين" data-label-ar="إنجازات المتدربين" data-label-en="Mentee achievements">
       <button class="slider-btn slider-prev" type="button" aria-label="الإنجازات السابقة"
         data-label-ar="الإنجازات السابقة" data-label-en="Previous achievements"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-      <div class="reviews-slider center-slider" tabindex="0">
-        <div class="review-slide"><img src="assets/images/Achievements-640/1.webp" srcset="assets/images/Achievements-640/1.webp 640w, assets/images/Achievements-960/1.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="إنجاز متدرب 1"></div>
-        <div class="review-slide"><img src="assets/images/Achievements-640/2.webp" srcset="assets/images/Achievements-640/2.webp 640w, assets/images/Achievements-960/2.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="إنجاز متدرب 2"></div>
-        <div class="review-slide"><img src="assets/images/Achievements-640/3.webp" srcset="assets/images/Achievements-640/3.webp 640w, assets/images/Achievements-960/3.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="إنجاز متدرب 3"></div>
-        <div class="review-slide"><img src="assets/images/Achievements-640/4.webp" srcset="assets/images/Achievements-640/4.webp 640w, assets/images/Achievements-960/4.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="إنجاز متدرب 4"></div>
-        <div class="review-slide"><img src="assets/images/Achievements-640/5.webp" srcset="assets/images/Achievements-640/5.webp 640w, assets/images/Achievements-960/5.webp 960w" sizes="(max-width: 480px) 82vw, (max-width: 768px) 42vw, 29vw" width="640" height="800" loading="lazy" decoding="async" alt="إنجاز متدرب 5"></div>
+      <div class="reviews-slider" tabindex="0">
+        <!-- Achievements start -->
+        <div class="review-slide"><a href="assets/images/Achievements-960/1.webp?v=28b07c8250b2"><img src="assets/images/Achievements-640/1.webp?v=eab33667a47e" srcset="assets/images/Achievements-640/1.webp?v=eab33667a47e 640w, assets/images/Achievements-960/1.webp?v=28b07c8250b2 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="إنجاز متدرب 1"></a></div>
+        <div class="review-slide"><a href="assets/images/Achievements-960/2.webp?v=ac63aef52c94"><img src="assets/images/Achievements-640/2.webp?v=5665dfc79b19" srcset="assets/images/Achievements-640/2.webp?v=5665dfc79b19 640w, assets/images/Achievements-960/2.webp?v=ac63aef52c94 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="إنجاز متدرب 2"></a></div>
+        <div class="review-slide"><a href="assets/images/Achievements-960/3.webp?v=0567f93661db"><img src="assets/images/Achievements-640/3.webp?v=54bdecd6cfaa" srcset="assets/images/Achievements-640/3.webp?v=54bdecd6cfaa 640w, assets/images/Achievements-960/3.webp?v=0567f93661db 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="متدربة بتشارك خبر قبولها في وظيفة جديدة" data-source="5849b26f801ffd31398792afe999389136f2a9fb9578e992075fbe84692730d5" data-alt-ar="متدربة بتشارك خبر قبولها في وظيفة جديدة" data-alt-en="A mentee shares news of a job offer"></a></div>
+        <div class="review-slide"><a href="assets/images/Achievements-960/4.webp?v=adcaf7751b2a"><img src="assets/images/Achievements-640/4.webp?v=987a6eb344fe" srcset="assets/images/Achievements-640/4.webp?v=987a6eb344fe 640w, assets/images/Achievements-960/4.webp?v=adcaf7751b2a 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="إنجاز متدرب 4"></a></div>
+        <div class="review-slide"><a href="assets/images/Achievements-960/5.webp?v=3187442c2042"><img src="assets/images/Achievements-640/5.webp?v=ad229031373e" srcset="assets/images/Achievements-640/5.webp?v=ad229031373e 640w, assets/images/Achievements-960/5.webp?v=3187442c2042 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="إنجاز متدرب 5"></a></div>
+        <div class="review-slide"><a href="assets/images/Achievements-960/6.webp?v=6b9200aa1a4f"><img src="assets/images/Achievements-640/6.webp?v=fbf3d386b901" srcset="assets/images/Achievements-640/6.webp?v=fbf3d386b901 640w, assets/images/Achievements-960/6.webp?v=6b9200aa1a4f 960w" sizes="(max-width: 480px) calc(90vw - 53px), (max-width: 768px) calc(40vw - 12px), (max-width: 1440px) calc(30vw - 43px), 389px" width="640" height="800" loading="lazy" decoding="async" alt="إنجاز متدرب 6"></a></div>
+        <!-- Achievements end -->
       </div>
       <button class="slider-btn slider-next" type="button" aria-label="الإنجازات التالية"
         data-label-ar="الإنجازات التالية" data-label-en="Next achievements"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
@@ -1129,10 +1100,10 @@
         <span class="lang-ar">مينتورشيب وتدريب ميداني</span>
         <span class="lang-en">Mentorship &amp; Internship</span>
       </div>
-      <div class="s-title section-title-ltr">
-        <span class="lang-ar">Mentorship &amp; Internship Program with Students at ELSEWEDY ELECTRIC 🏭</span>
+      <h2 class="s-title">
+        <span class="lang-ar">منتورينج وتدريب عملي لطلاب السويدي إليكتريك</span>
         <span class="lang-en">Mentorship &amp; Internship Program with Students at ELSEWEDY ELECTRIC 🏭</span>
-      </div>
+      </h2>
       <p class="s-sub elsewedy-subtitle">
         <span class="lang-ar">تجربة ميدانية حقيقية داخل إحدى أكبر شركات الصناعة في منطقة الشرق الأوسط وأفريقيا تدريب
           ومتابعة مباشرة للطلاب.</span>
@@ -1140,7 +1111,7 @@
           training and direct mentoring for students.</span>
       </p>
     </div>
-    <div class="reviews-slider-container reveal elsewedy-slider-container" role="region"
+    <div data-gallery="elsewedy" class="reviews-slider-container reveal elsewedy-slider-container" role="region"
       aria-roledescription="carousel" aria-label="صور برنامج التدريب في السويدي إليكتريك"
       data-label-ar="صور برنامج التدريب في السويدي إليكتريك" data-label-en="Elsewedy Electric internship photos">
       <button class="slider-btn slider-prev" id="elsewedy-prev" type="button" aria-label="الصورة السابقة"
@@ -1190,7 +1161,7 @@
     </div>
     <h2 class="s-title">
       <span class="lang-ar">اتصل بي وتعرف أكثر</span>
-      <span class="lang-en">Contact me &amp; Know More</span>
+      <span class="lang-en">Connect with Mohamed</span>
     </h2>
     <p class="s-sub social-hub-intro">
       <span class="lang-ar">كل حساباتي الشخصية والصفحات والجروبات الرسمية في مكان واحد</span>
@@ -1348,10 +1319,10 @@
         </div>
       </div>
       <div class="footer-col">
-        <h4>
+        <h2>
           <span class="lang-ar">استكشف</span>
           <span class="lang-en">Explore</span>
-        </h4>
+        </h2>
         <a href="#about">
           <span class="lang-ar">عن المينتور</span>
           <span class="lang-en">About Mentor</span>
@@ -1370,10 +1341,10 @@
         </a>
       </div>
       <div class="footer-col">
-        <h4>
+        <h2>
           <span class="lang-ar">الدعم والمعلومات القانونية</span>
           <span class="lang-en">Support &amp; Legal</span>
-        </h4>
+        </h2>
         <a href="faq.html"><span class="lang-ar">الأسئلة الشائعة</span><span class="lang-en">FAQ</span></a>
         <a href="terms.html"><span class="lang-ar">الشروط والأحكام</span><span class="lang-en">Terms &amp; Conditions</span></a>
         <a href="https://shorturl.at/0QnY2" target="_blank" rel="noopener noreferrer">
@@ -1381,10 +1352,10 @@
         </a>
       </div>
       <div class="footer-col">
-        <h4>
+        <h2>
           <span class="lang-ar">تواصل</span>
           <span class="lang-en">Contact</span>
-        </h4>
+        </h2>
         <a href="https://wa.me/201032105166" target="_blank" rel="noopener noreferrer">
           <span class="lang-ar">واتساب</span>
           <span class="lang-en">WhatsApp</span>
@@ -1454,10 +1425,7 @@
       </div>
       <div class="promotion-popup-actions">
         <a class="promotion-popup-primary" data-promo-cta data-promo-popup-primary
-          href="https://wa.me/201032105166" target="_blank" rel="noopener noreferrer"
-          aria-label="استفد من عرض ديسمبر بخصم 35% عبر واتساب"
-          data-label-ar="استفد من عرض ديسمبر بخصم 35% عبر واتساب"
-          data-label-en="Claim the December 35% offer on WhatsApp">
+          href="https://wa.me/201032105166" target="_blank" rel="noopener noreferrer">
           <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
           <span class="lang-ar">استفد من العرض عبر واتساب</span>
           <span class="lang-en">Claim the Offer on WhatsApp</span>
@@ -1474,6 +1442,21 @@
     </section>
   </div>
 
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <span id="viewer-title" aria-live="polite"></span>
+      <button type="button" data-close aria-label="إغلاق" data-label-ar="إغلاق" data-label-en="Close" autofocus>×</button>
+    </div>
+    <div class="viewer-canvas" tabindex="0" role="region" aria-label="الصورة" data-label-ar="الصورة" data-label-en="Image">
+      <img width="960" height="1200" alt="">
+    </div>
+    <div class="viewer-actions" dir="ltr">
+      <button type="button" data-step="-1"><span aria-hidden="true">←</span> <span class="lang-ar">السابق</span><span class="lang-en">Previous</span></button>
+      <button type="button" data-zoom aria-pressed="false"><span class="lang-ar">تكبير</span><span class="lang-en">Zoom</span></button>
+      <button type="button" data-step="1"><span class="lang-ar">التالي</span><span class="lang-en">Next</span> <span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+  <script src="assets/js/galleries.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 

@@ -1,0 +1,224 @@
+/* Shared reading and control styles */
+:where(html[lang="ar"]) :is(.s-title, .faq-hero h1, .terms-hero h1, .terms-section h2, .plan-badge, .s-tag, .hero-eyebrow, .faq-eyebrow) {
+  font-family: Cairo, sans-serif;
+  letter-spacing: normal;
+  line-height: 1.55;
+}
+main > section:not(.hero) { padding-inline: max(5%, (100% - 1296px)/2); }
+main > section > .s-title, .section-heading-centered, .faq-hero h1, .terms-hero h1 { text-wrap: balance; }
+.about-inner > *, .about-numbers > *, .cred-item > *, .plans-grid > * { min-width: 0; }
+.about-numbers { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.abox { padding-inline: .5rem; }
+.abox-num { font-size: clamp(1.5rem, 3vw, 2.4rem); direction: ltr; }
+.abox, .cred-item, .srv, .plan, .faq-item, .terms-document { border-radius: var(--card-radius); }
+.plan { display: flex; flex-direction: column; }
+.plan-head { padding-block-start: 2.7rem; }
+.plan-name { font-size: .92rem; letter-spacing: .08em; }
+.plan-calls { font-size: 2rem; }
+.plan-feature { font-size: .92rem; }
+.plan-badge { position: absolute; inset: 0 0 auto; padding: .2rem; }
+.plan-cta { margin-block-start: auto; background: var(--green); }
+.plan-cta, .btn-book, .nav-links .nav-book-link, .contact-btn, .faq-control { border-radius: var(--control-radius); min-height: 44px; }
+.plan-cta:hover { background: var(--color-brand-green-hover); }
+.plan.popular { border: 2px solid #b59443; }
+.plan.popular .plan-cta { background: var(--green); color: white; }
+.plan.popular .plan-cta:hover, .plan.popular .plan-cta:focus-visible { background: var(--color-brand-green-hover); color: white; }
+.brand-mark { object-fit: contain; mix-blend-mode: multiply; }
+.nav-logo-text .sub-title { display: block; }
+.nav-links .nav-book-link { background: var(--green); }
+#navbar .lang-switch { min-height: 44px; }
+.contents { max-width: 900px; margin: 0 auto 1.5rem; border-block: 1px solid var(--border-standard); }
+.contents summary { padding: 1rem 0; font-weight: 800; cursor: pointer; }
+.contents ol { columns: 2; padding: 0 1.5rem 1rem; }
+.contents li { break-inside: avoid; }
+.contents a { display: inline-block; color: var(--green); padding: .5rem; text-underline-offset: 4px; }
+.terms-document p, .faq-answer p { font-size: 1rem; line-height: 1.9; }
+.terms-hero, .faq-hero { padding-block: clamp(2.5rem,5vw,5rem); }
+.terms-hero h1, .faq-hero h1 { font-size: clamp(1.8rem,3.6vw,3.2rem); }
+.terms-hero h1, .faq-hero h1, .terms-section h2 { color: var(--green); }
+@media(max-width: 1200px) {
+  .brand-mark { display: none; }
+}
+@media(max-width: 650px) {
+  .contents ol { columns: 1; }
+  .nav-logo-text .sub-title { display: none; }
+  .nav-logo-text .main-title { white-space: normal; line-height: 1.35; }
+  .nav-logo { flex-shrink: 1; }
+  #navbar { padding-block: .5rem; min-height: 62px; }
+}
+html { scroll-padding-top: calc(var(--promo-banner-height) + 5rem); }
+:root:not(.interactive) :is(.menu-btn,.lang-switch,.faq-controls,.slider-btn,.elsewedy-dots) { display: none; }
+:root:not(.interactive) #navbar { position: static; flex-wrap: wrap; }
+:root:not(.interactive) #navbar .nav-links {
+  display: flex; position: static; visibility: visible; opacity: 1; transform: none; pointer-events: auto;
+  flex-flow: row wrap; height: auto; padding: .5rem;
+}
+:root:not(.interactive) #navbar .nav-links li { opacity: 1; transform: none; }
+
+@media (max-width: 700px) {
+  :root {
+    --motion-section: 500ms;
+    --motion-distance-medium: 14px;
+    --motion-distance-large: 18px;
+    --motion-inline-start: -12px;
+    --motion-inline-end: 12px;
+    --motion-stagger: 35ms;
+  }
+
+  html[dir="rtl"] {
+    --motion-inline-start: 12px;
+    --motion-inline-end: -12px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+    transition-delay: 0s !important;
+  }
+
+  html.reveal-enabled [data-reveal],
+  html.motion-enabled .promo-banner:not([hidden]) .promo-banner-inner,
+  html.motion-enabled .promotion-popup.is-open .promotion-popup-dialog,
+  html.motion-enabled .promotion-popup.is-open .promotion-popup-badge,
+  html.motion-enabled .promotion-popup.is-open .promotion-popup-primary,
+  html.motion-enabled .hero-eyebrow,
+  html.motion-enabled .hero-title-line,
+  html.motion-enabled .hero-desc,
+  html.motion-enabled .hero-btns,
+  html.motion-enabled .hero-stats .stat,
+  html.motion-enabled .photo-frame,
+  html.motion-enabled .photo-countries,
+  html.motion-enabled .flags img,
+  html.motion-enabled .company-logo,
+  html.motion-enabled .plan.popular.featured-highlight,
+  html.motion-enabled .payment-contact-link.attention-once,
+  .faq-item[open] .faq-answer {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+    transition-delay: 0s !important;
+  }
+
+  .photo-countries:hover,
+  .flags img:hover,
+  .flag-badge-img:hover,
+  .company-logo:hover,
+  .btn-primary:hover,
+  .btn-outline:hover,
+  .promo-cta:hover,
+  .promotion-popup-close:hover,
+  .promotion-popup-primary:hover,
+  .btn-nav:hover,
+  .btn-book:hover,
+  .plan:hover,
+  .plan.popular,
+  .plan-cta:hover,
+  .payment-contact-link:hover,
+  .contact-btn:hover,
+  .country-pill:hover .flag-img,
+  .social-card:hover,
+  .social-card:hover i,
+  .social-card:hover .platform-logo,
+  .slider-btn:hover,
+  .footer-col a:hover,
+  .footer-social-lite a:hover,
+  .faq-back-link:hover i,
+  .elsewedy-slider .elsewedy-slide img:hover {
+    transform: none;
+  }
+
+  .photo-countries:focus-within,
+  .promo-cta:focus-visible,
+  .promotion-popup-close:focus-visible,
+  .promotion-popup-primary:focus-visible,
+  .btn-nav:focus-visible,
+  .btn-primary:focus-visible,
+  .btn-outline:focus-visible,
+  .btn-book:focus-visible,
+  .plan:focus-within,
+  .plan-cta:focus-visible,
+  .payment-contact-link:focus-visible,
+  .contact-btn:focus-visible,
+  .social-btn:focus-visible,
+  .social-card:focus-visible,
+  .social-card:focus-visible i,
+  .social-card:focus-visible .platform-logo,
+  .lang-switch:focus-visible,
+  .faq-control:focus-visible,
+  .faq-back-link:focus-visible,
+  .faq-back-link:focus-visible i,
+  .footer-col a:focus-visible,
+  .footer-social-lite a:focus-visible {
+    transform: none;
+  }
+
+  .slider-btn:focus-visible {
+    transform: translateY(-50%);
+  }
+
+  .faq-chevron,
+  .promo-cta,
+  .promotion-popup,
+  .promotion-popup-dialog,
+  .promotion-popup-close,
+  .promotion-popup-primary,
+  .promotion-popup-secondary,
+  .faq-control,
+  .faq-back-link,
+  .faq-item {
+    transition: none;
+  }
+}
+
+@media (hover: none) {
+  .srv:hover {
+    background: var(--ink);
+    box-shadow: none;
+  }
+
+  .srv:hover::after {
+    transform: scaleX(0);
+  }
+
+  .photo-countries:hover,
+  .flags img:hover,
+  .flag-badge-img:hover,
+  .company-logo:hover,
+  .srv:hover .srv-icon,
+  .abox:hover,
+  .social-btn:hover,
+  .btn-primary:hover,
+  .btn-outline:hover,
+  .promo-cta:hover,
+  .promotion-popup-close:hover,
+  .promotion-popup-primary:hover,
+  .btn-nav:hover,
+  .btn-book:hover,
+  .plan:hover,
+  .plan-cta:hover,
+  .payment-contact-link:hover,
+  .contact-btn:hover,
+  .country-pill:hover .flag-img,
+  .social-card:hover,
+  .social-card:hover i,
+  .social-card:hover .platform-logo,
+  .slider-btn:hover,
+  .footer-col a:hover,
+  .footer-social-lite a:hover,
+  .faq-back-link:hover i,
+  .elsewedy-slider .elsewedy-slide img:hover {
+    transform: none;
+  }
+}

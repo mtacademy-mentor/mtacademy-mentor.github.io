@@ -4,27 +4,12 @@
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mobileMenuQuery = window.matchMedia('(max-width: 1100px)');
 
-  const PROMOTION_CAMPAIGN_CONFIG = Object.freeze({
-    campaignId: 'december-2026-35off',
-    discountPercentage: 35,
-    startTimestamp: '2026-12-01T00:00:00+02:00',
-    endTimestamp: '2027-01-01T00:00:00+02:00',
-    whatsappUrl: 'https://wa.me/201032105166',
-    whatsappMessages: Object.freeze({
-      ar: 'أهلاً م/ محمد، عايز أستفيد من عرض ديسمبر وخصم 35% على برنامج الـ Online Mentorship.',
-      en: 'Hi Mohamed, I’d like to claim the December 35% discount on the Online Mentorship Program.'
-    }),
-    popupStorageKey: 'promotionPopupSeen:december-2026-35off',
-    popupOpeningDelay: 900
-  });
-
+  const PROMOTION_CAMPAIGN_CONFIG = mentorshipCampaign;
   const promotionState = {
     active: false,
     banner: null,
     callouts: [],
-    compact: false,
     countdownElements: null,
-    endTime: null,
     endTimeoutId: null,
     evaluate: null,
     intervalId: null,
@@ -35,18 +20,30 @@
     popupTimeoutId: null,
     previouslyFocusedElement: null,
     resizeObserver: null,
-    scrollFrameId: null,
-    startTime: null,
     startTimeoutId: null,
-    transitionMeasureTimeoutId: null
+    background: []
   };
 
   const getLanguage = () => (html.lang === 'en' ? 'en' : 'ar');
-  const getMotionBehavior = () => (reducedMotionQuery.matches ? 'auto' : 'smooth');
-  const getPromotionWhatsappUrl = () => {
-    const message = PROMOTION_CAMPAIGN_CONFIG.whatsappMessages[getLanguage()];
-    const encodedMessage = encodeURIComponent(message).replace(/'/g, '%27');
-    return `${PROMOTION_CAMPAIGN_CONFIG.whatsappUrl}?text=${encodedMessage}`;
+  const whatsapp = message => {
+    const url = new URL(PROMOTION_CAMPAIGN_CONFIG.whatsappUrl);
+    if (url.origin !== 'https://wa.me') throw new Error('Invalid WhatsApp destination');
+    url.searchParams.set('text', message);
+    return url.href;
+  };
+
+  const updateBookingLinks = () => {
+    const arabic = getLanguage() === 'ar';
+    document.querySelectorAll('.plan').forEach(plan => {
+      const name = plan.querySelector('.plan-name').textContent.trim();
+      const link = plan.querySelector('.plan-cta');
+      link.href = whatsapp(arabic ? `أهلاً م/ محمد، عايز أعرف تفاصيل الـ ${name}`
+        : `Hi Mohamed, I'd like to learn more about the ${name}.`);
+      link.setAttribute('aria-label', arabic ? `اشترك الآن في ${name}` : `Subscribe now to the ${name}`);
+    });
+    const inquiry = document.querySelector('.payment-contact-link');
+    if (inquiry) inquiry.href = whatsapp(arabic ? 'أهلاً م/ محمد، أنا مهتم بالاشتراك في البرنامج التدريبي'
+      : "Hi Mohamed, I'd like to join the mentorship program.");
   };
 
   const measurePromotionHeight = () => {
@@ -57,25 +54,9 @@
     html.style.setProperty('--promo-banner-height', height > 0 ? `${height}px` : '0px');
   };
 
-  const updatePromotionJourneyState = () => {
-    const { banner } = promotionState;
-    if (!banner || banner.hidden || !document.body.classList.contains('promo-active')) return;
-
-    // Hysteresis prevents the banner from rapidly switching states near one threshold.
-    const shouldCompact = promotionState.compact ? window.scrollY > 45 : window.scrollY > 220;
-    if (shouldCompact === promotionState.compact) return;
-
-    promotionState.compact = shouldCompact;
-    banner.classList.toggle('is-compact', shouldCompact);
-    measurePromotionHeight();
-    window.requestAnimationFrame(measurePromotionHeight);
-    window.clearTimeout(promotionState.transitionMeasureTimeoutId);
-    promotionState.transitionMeasureTimeoutId = window.setTimeout(measurePromotionHeight, 380);
-  };
-
   const updatePromotionLocalization = () => {
     document.querySelectorAll('[data-promo-cta]').forEach((cta) => {
-      cta.href = getPromotionWhatsappUrl();
+      cta.href = whatsapp(PROMOTION_CAMPAIGN_CONFIG.whatsappMessages[getLanguage()]);
     });
 
     document.querySelectorAll('[data-promo-discount-value]').forEach((element) => {
@@ -136,11 +117,13 @@
     }
     document.body.classList.remove('promotion-popup-open');
 
+    promotionState.background.forEach(el => { el.inert = false; });
+    promotionState.background = [];
     if (wasOpen && restoreFocus) {
       const previousFocus = promotionState.previouslyFocusedElement;
       const safeFallback = document.getElementById('lang-switch')
         || document.querySelector('a[href], button:not([disabled])');
-      const focusTarget = previousFocus?.isConnected ? previousFocus : safeFallback;
+      const focusTarget = previousFocus?.isConnected && previousFocus !== document.body ? previousFocus : safeFallback;
       try {
         focusTarget?.focus({ preventScroll: true });
       } catch (_) { /* Focus restoration must never block the page. */ }
@@ -153,9 +136,12 @@
     const { popup } = promotionState;
     if (!promotionState.active || !popup || !popup.hidden || hasSeenPromotionPopup()) return;
 
+    if (document.body.classList.contains('menu-open') || document.querySelector('dialog[open]')) return;
     promotionState.previouslyFocusedElement = document.activeElement instanceof HTMLElement
       ? document.activeElement
       : null;
+    promotionState.background = [...document.body.children].filter(el => el !== popup && !el.inert);
+    promotionState.background.forEach(el => { el.inert = true; });
     markPromotionPopupSeen();
     popup.hidden = false;
     document.body.classList.add('promotion-popup-open');
@@ -184,14 +170,8 @@
     if (renderZero) renderPromotionCountdown(0);
     promotionState.active = false;
     clearPromotionTimers({ includeStart });
-    window.cancelAnimationFrame(promotionState.scrollFrameId);
-    window.clearTimeout(promotionState.transitionMeasureTimeoutId);
-    promotionState.scrollFrameId = null;
-    promotionState.transitionMeasureTimeoutId = null;
     promotionState.resizeObserver?.disconnect();
     promotionState.resizeObserver = null;
-    promotionState.compact = false;
-    promotionState.banner?.classList.remove('is-compact');
     if (promotionState.banner) promotionState.banner.hidden = true;
     promotionState.callouts.forEach((callout) => { callout.hidden = true; });
     closePromotionPopup();
@@ -211,15 +191,18 @@
 
   const revealPromotion = (remainingMilliseconds) => {
     const { banner } = promotionState;
+    renderPromotionCountdown(remainingMilliseconds);
+    if (promotionState.active) {
+      schedulePromotionPopup();
+      return;
+    }
     promotionState.active = true;
     updatePromotionLocalization();
     if (banner) banner.hidden = false;
     promotionState.callouts.forEach((callout) => { callout.hidden = false; });
     if (banner) document.body.classList.add('promo-active');
-    renderPromotionCountdown(remainingMilliseconds);
     measurePromotionHeight();
     window.requestAnimationFrame(measurePromotionHeight);
-    updatePromotionJourneyState();
 
     if (banner && 'ResizeObserver' in window && !promotionState.resizeObserver) {
       try {
@@ -255,17 +238,11 @@
     };
 
     clearPromotionTimers({ includeStart: true });
-    window.cancelAnimationFrame(promotionState.scrollFrameId);
-    window.clearTimeout(promotionState.transitionMeasureTimeoutId);
-    promotionState.scrollFrameId = null;
-    promotionState.transitionMeasureTimeoutId = null;
     promotionState.resizeObserver?.disconnect();
     promotionState.resizeObserver = null;
 
     const startTime = Date.parse(PROMOTION_CAMPAIGN_CONFIG.startTimestamp);
     const endTime = Date.parse(PROMOTION_CAMPAIGN_CONFIG.endTimestamp);
-    promotionState.startTime = startTime;
-    promotionState.endTime = endTime;
 
     promotionState.evaluate = () => {
       const now = Date.now();
@@ -288,13 +265,7 @@
         return;
       }
 
-      const remainingMilliseconds = Math.max(0, endTime - Date.now());
-      if (remainingMilliseconds <= 0) {
-        hidePromotion({ renderZero: true, includeStart: true });
-        return;
-      }
-
-      revealPromotion(remainingMilliseconds);
+      revealPromotion(endTime - now);
     };
 
     updatePromotionLocalization();
@@ -307,17 +278,9 @@
 
     if (!promotionState.listenersAttached) {
       window.addEventListener('resize', measurePromotionHeight, { passive: true });
-      window.addEventListener('scroll', () => {
-        if (promotionState.scrollFrameId) return;
-        promotionState.scrollFrameId = window.requestAnimationFrame(() => {
-          updatePromotionJourneyState();
-          promotionState.scrollFrameId = null;
-        });
-      }, { passive: true });
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState !== 'visible') return;
         promotionState.evaluate?.();
-        updatePromotionJourneyState();
         measurePromotionHeight();
       });
       document.addEventListener('click', (event) => {
@@ -383,30 +346,8 @@
       else if (localizedValue) element.setAttribute('content', localizedValue);
     });
 
-    document.querySelectorAll('.reviews-slider-container').forEach((container) => {
-      const slides = [...container.querySelectorAll('.review-slide')];
-      slides.forEach((slide, index) => {
-        slide.setAttribute('aria-label', language === 'ar'
-          ? `${index + 1} من ${slides.length}`
-          : `${index + 1} of ${slides.length}`);
-
-        const image = slide.querySelector('img');
-        if (!image) return;
-        if (container.classList.contains('elsewedy-slider-container')) {
-          image.alt = language === 'ar'
-            ? `برنامج التدريب في السويدي إليكتريك - صورة ${index + 1}`
-            : `Elsewedy Electric internship program - photo ${index + 1}`;
-        } else if (container.querySelector('.center-slider')) {
-          image.alt = language === 'ar'
-            ? `إنجاز متدرب ${index + 1}`
-            : `Mentee achievement ${index + 1}`;
-        } else {
-          image.alt = language === 'ar'
-            ? `تقييم متدرب ${index + 1}`
-            : `Mentee review ${index + 1}`;
-        }
-      });
-    });
+    updateBookingLinks();
+    document.dispatchEvent(new Event('mentorship:language'));
   };
 
   const setLanguage = (language) => {
@@ -421,14 +362,7 @@
     updateLocalizedAttributes();
     updatePromotionLocalization();
     promotionState.evaluate?.();
-    document.querySelectorAll('.slider-status').forEach((status) => {
-      const slideCount = status.closest('.reviews-slider-container')?.querySelectorAll('.review-slide').length || 0;
-      const itemNumber = Number(status.dataset.index || 0) + 1;
-      status.textContent = language === 'ar'
-        ? `العنصر ${itemNumber} من ${slideCount}`
-        : `Item ${itemNumber} of ${slideCount}`;
-    });
-    window.requestAnimationFrame(() => window.scrollTo({ top: scrollPosition, behavior: 'auto' }));
+    window.requestAnimationFrame(() => window.scrollTo({ top: scrollPosition, behavior: 'instant' }));
   };
 
   const initializeRevealAnimations = () => {
@@ -765,206 +699,6 @@
     updateMenuButton();
   };
 
-  const initializeScrollControls = () => {
-    document.querySelectorAll('[data-scroll-target]').forEach((control) => {
-      control.addEventListener('click', () => {
-        document.getElementById(control.dataset.scrollTarget)?.scrollIntoView({
-          behavior: getMotionBehavior(),
-          block: 'start'
-        });
-      });
-    });
-  };
-
-  const initializeCarousels = () => {
-    document.querySelectorAll('.reviews-slider-container').forEach((container, carouselIndex) => {
-      const slider = container.querySelector('.reviews-slider');
-      const slides = [...container.querySelectorAll('.review-slide')];
-      const previousButton = container.querySelector('.slider-prev');
-      const nextButton = container.querySelector('.slider-next');
-      const loops = container.classList.contains('elsewedy-slider-container');
-      const dots = loops ? [...document.querySelectorAll('.elsewedy-dot')] : [];
-
-      if (!slider || !slides.length || !previousButton || !nextButton) return;
-
-      slides.forEach((slide) => {
-        slide.setAttribute('role', 'group');
-        slide.setAttribute('aria-roledescription', 'slide');
-      });
-
-      const status = document.createElement('p');
-      status.className = 'sr-only slider-status';
-      status.id = `carousel-status-${carouselIndex + 1}`;
-      status.setAttribute('aria-live', 'polite');
-      status.setAttribute('aria-atomic', 'true');
-      container.append(status);
-      slider.setAttribute('aria-describedby', status.id);
-
-      let currentIndex = 0;
-      let scrollTimer = null;
-      let shouldAnnounceScroll = true;
-      let autoplayTimer = null;
-      let inViewport = !loops;
-      let pointerInside = false;
-      let focusInside = false;
-      let userPaused = false;
-
-      const positionFor = (slide) => Math.max(0, slide.offsetLeft - slider.offsetLeft);
-      const maximumScroll = () => Math.max(0, slider.scrollWidth - slider.clientWidth);
-      const nearestIndex = () => {
-        const scrollPosition = slider.scrollLeft;
-        let nearest = 0;
-        let distance = Number.POSITIVE_INFINITY;
-
-        slides.forEach((slide, index) => {
-          const candidateDistance = Math.abs(positionFor(slide) - scrollPosition);
-          if (candidateDistance < distance) {
-            nearest = index;
-            distance = candidateDistance;
-          }
-        });
-
-        return nearest;
-      };
-
-      const statusText = () => getLanguage() === 'ar'
-        ? `العنصر ${currentIndex + 1} من ${slides.length}`
-        : `Item ${currentIndex + 1} of ${slides.length}`;
-
-      const updateState = ({ announce = false } = {}) => {
-        currentIndex = nearestIndex();
-        status.dataset.index = String(currentIndex);
-
-        if (!loops) {
-          previousButton.disabled = slider.scrollLeft <= 2;
-          nextButton.disabled = slider.scrollLeft >= maximumScroll() - 2;
-        }
-
-        dots.forEach((dot, index) => {
-          const active = index === currentIndex;
-          dot.classList.toggle('active', active);
-          if (active) dot.setAttribute('aria-current', 'true');
-          else dot.removeAttribute('aria-current');
-        });
-
-        if (announce || !status.textContent) status.textContent = statusText();
-      };
-
-      const goTo = (requestedIndex, { announce = true } = {}) => {
-        let targetIndex = requestedIndex;
-        if (loops) targetIndex = (targetIndex + slides.length) % slides.length;
-        else targetIndex = Math.min(Math.max(targetIndex, 0), slides.length - 1);
-
-        currentIndex = targetIndex;
-        shouldAnnounceScroll = announce;
-        slider.scrollTo({ left: positionFor(slides[targetIndex]), behavior: getMotionBehavior() });
-        window.setTimeout(() => updateState(), reducedMotionQuery.matches ? 0 : 220);
-      };
-
-      const pauseForUser = () => {
-        if (!loops) return;
-        userPaused = true;
-        window.clearInterval(autoplayTimer);
-        autoplayTimer = null;
-      };
-
-      previousButton.addEventListener('click', () => {
-        pauseForUser();
-        goTo(currentIndex - 1);
-      });
-      nextButton.addEventListener('click', () => {
-        pauseForUser();
-        goTo(currentIndex + 1);
-      });
-
-      slider.addEventListener('keydown', (event) => {
-        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-
-        event.preventDefault();
-        pauseForUser();
-        if (event.key === 'ArrowLeft') goTo(currentIndex - 1);
-        if (event.key === 'ArrowRight') goTo(currentIndex + 1);
-        if (event.key === 'Home') goTo(0);
-        if (event.key === 'End') goTo(slides.length - 1);
-      });
-
-      dots.forEach((dot, index) => {
-        dot.addEventListener('click', () => {
-          pauseForUser();
-          goTo(index);
-        });
-        dot.addEventListener('keydown', (event) => {
-          if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-          event.preventDefault();
-          const nextIndex = (index + (event.key === 'ArrowRight' ? 1 : -1) + dots.length) % dots.length;
-          pauseForUser();
-          dots[nextIndex].focus();
-          goTo(nextIndex);
-        });
-      });
-
-      slider.addEventListener('scroll', () => {
-        window.clearTimeout(scrollTimer);
-        scrollTimer = window.setTimeout(() => {
-          updateState({ announce: shouldAnnounceScroll });
-          shouldAnnounceScroll = true;
-        }, 140);
-      }, { passive: true });
-
-      const shouldAutoplay = () => loops && inViewport && !pointerInside && !focusInside
-        && !userPaused && !document.hidden && !reducedMotionQuery.matches;
-      const syncAutoplay = () => {
-        window.clearInterval(autoplayTimer);
-        autoplayTimer = null;
-        if (shouldAutoplay()) {
-          autoplayTimer = window.setInterval(() => goTo(currentIndex + 1, { announce: false }), 4000);
-        }
-      };
-
-      if (loops) {
-        const autoplayRegion = container.closest('#elsewedy-mentorship') || container;
-        autoplayRegion.addEventListener('pointerenter', () => {
-          pointerInside = true;
-          syncAutoplay();
-        });
-        autoplayRegion.addEventListener('pointerleave', () => {
-          pointerInside = false;
-          syncAutoplay();
-        });
-        autoplayRegion.addEventListener('focusin', () => {
-          focusInside = true;
-          syncAutoplay();
-        });
-        autoplayRegion.addEventListener('focusout', () => {
-          window.requestAnimationFrame(() => {
-            focusInside = autoplayRegion.contains(document.activeElement);
-            syncAutoplay();
-          });
-        });
-        ['pointerdown', 'touchstart', 'wheel'].forEach((eventName) => {
-          slider.addEventListener(eventName, pauseForUser, { passive: true });
-        });
-
-        if ('IntersectionObserver' in window) {
-          const autoplayObserver = new IntersectionObserver((entries) => {
-            inViewport = entries.some((entry) => entry.isIntersecting);
-            syncAutoplay();
-          }, { threshold: 0.3 });
-          autoplayObserver.observe(container);
-        } else {
-          inViewport = true;
-        }
-
-        document.addEventListener('visibilitychange', syncAutoplay);
-        reducedMotionQuery.addEventListener('change', syncAutoplay);
-        syncAutoplay();
-      }
-
-      window.addEventListener('resize', () => updateState(), { passive: true });
-      updateState();
-    });
-  };
-
   const initializeFaqControls = () => {
     const faqList = document.getElementById('faq-list');
     if (!faqList) return;
@@ -993,15 +727,16 @@
   };
 
   document.addEventListener('DOMContentLoaded', () => {
-    if (reducedMotionQuery.matches) html.classList.remove('motion-enabled');
+    html.classList.toggle('motion-enabled', !reducedMotionQuery.matches);
+    html.dataset.ready = '';
     updateLocalizedAttributes();
     initializePromotionCountdown();
+    html.classList.remove('offer-pending');
     initializeNavigation();
-    initializeScrollControls();
     initializeRevealAnimations();
     initializeCounters();
     initializeAttentionEffects();
-    initializeCarousels();
+    if (typeof initializeGalleries === 'function') initializeGalleries(getLanguage, reducedMotionQuery);
     initializeFaqControls();
 
     reducedMotionQuery.addEventListener('change', (event) => {
